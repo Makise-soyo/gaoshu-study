@@ -38,6 +38,8 @@ jobs:
 
   deploy:
     needs: validate
+    # 私有仓库暂不发布 Pages（免费账号不支持私有仓库 Pages）；仓库改为公开后自动生效
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
