@@ -73,7 +73,9 @@ for line in (root/'scripts/videos.txt').read_text(encoding='utf-8').splitlines()
     target,bvid,note=parts
     assert bvid in video_meta, bvid
     m=video_meta[bvid]
-    item=dict(bvid=bvid,title=m['title'],duration=int(m['duration']),pic=m['pic'],note=note)
+    cover=f'assets/videos/{bvid}.webp'
+    assert (root/'dist'/cover).is_file(), f'missing cover {cover}; run python scripts/fetch-covers.py'
+    item=dict(bvid=bvid,title=m['title'],duration=int(m['duration']),pic=cover,note=note)
     if target=='extra':
         extras.append(item)
     else:
