@@ -59,5 +59,30 @@ for line in (root/'scripts/course.txt').read_text().splitlines():
  lessons.append(lesson); chapter['lessons'].append(lid)
 assert [len(c['lessons']) for c in chapters]==[10,5,8,5,5,3,10,6,10,5,7,8]
 assert not teaching, tuple(teaching)
-(root/'dist/data.js').write_text('window.COURSE='+json.dumps(dict(chapters=chapters,lessons=lessons),ensure_ascii=False)+';\n')
-print(f'Built {len(chapters)} chapters, {len(lessons)} lessons, {len(lessons)*2} exercises')
+
+# ── 配套视频：B 站「一高数」高等数学（上/下）合集 ──
+video_meta={v['bvid']:v for v in json.loads((root/'scripts/video-meta.json').read_text(encoding='utf-8'))}
+by_id={l['id']:l for l in lessons}
+extras=[]
+used=set()
+for line in (root/'scripts/videos.txt').read_text(encoding='utf-8').splitlines():
+    line=line.strip()
+    if not line or line.startswith('#'): continue
+    parts=[p.strip() for p in line.split('|')]
+    assert len(parts)==3,(line,parts)
+    target,bvid,note=parts
+    assert bvid in video_meta, bvid
+    m=video_meta[bvid]
+    item=dict(bvid=bvid,title=m['title'],duration=int(m['duration']),pic=m['pic'],note=note)
+    if target=='extra':
+        extras.append(item)
+    else:
+        assert target in by_id, target
+        by_id[target].setdefault('videos',[]).append(item)
+    used.add(bvid)
+assert used==set(video_meta),(set(video_meta)-used)
+assert extras, 'extras missing'
+
+(root/'dist/data.js').write_text('window.COURSE='+json.dumps(dict(chapters=chapters,lessons=lessons,extras=extras),ensure_ascii=False)+';\n')
+mapped=sum(1 for l in lessons if l.get('videos'))
+print(f'Built {len(chapters)} chapters, {len(lessons)} lessons, {len(lessons)*2} exercises, {mapped} lessons with videos, {len(used)} videos ({len(extras)} extras)')
