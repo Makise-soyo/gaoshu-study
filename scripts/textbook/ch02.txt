@@ -1,0 +1,39 @@
+# 2-1
+E | 用定义求导数 | 用导数定义求 $y=\dfrac1x$ 在 $x_0\ne0$ 处的导数。
+S | 给自变量增量 $\Delta x$，则 $\Delta y=\dfrac1{x_0+\Delta x}-\dfrac1{x_0}=\dfrac{-\Delta x}{x_0(x_0+\Delta x)}$。
+S | 于是 $\dfrac{\Delta y}{\Delta x}=-\dfrac1{x_0(x_0+\Delta x)}$，令 $\Delta x\to0$，得 $y'(x_0)=-\dfrac1{x_0^2}$。
+E | 不可导点 | 讨论 $y=\lvert x\rvert$ 在 $x=0$ 处是否可导。
+S | 左导数 $\lim\limits_{x\to0^-}\dfrac{\lvert x\rvert-0}{x}=-1$，右导数 $\lim\limits_{x\to0^+}\dfrac{\lvert x\rvert-0}{x}=1$。
+S | 左右导数不相等，所以 $y=\lvert x\rvert$ 在 $x=0$ 处不可导，图像在该点出现尖角。
+
+# 2-2
+E | 对数复合求导 | 求 $y=\ln(x+\sqrt{x^2+a^2})$ 的导数。
+S | 由复合函数求导法则，$y'=\dfrac1{x+\sqrt{x^2+a^2}}\left(1+\dfrac{x}{\sqrt{x^2+a^2}}\right)$。
+S | 通分得 $y'=\dfrac1{x+\sqrt{x^2+a^2}}\cdot\dfrac{\sqrt{x^2+a^2}+x}{\sqrt{x^2+a^2}}=\dfrac1{\sqrt{x^2+a^2}}$。
+E | 乘积与复合 | 求 $y=x^2e^{\sin x}$ 的导数。
+S | 先按乘积法则：$y'=2xe^{\sin x}+x^2(e^{\sin x})'$。
+S | 再由复合求导 $(e^{\sin x})'=e^{\sin x}\cos x$，所以 $y'=e^{\sin x}(2x+x^2\cos x)$。
+
+# 2-3
+E | 对数函数的 n 阶导数 | 求 $y=\ln(1+x)$ 的 $n$ 阶导数。
+S | 逐次求导：$y'=\dfrac1{1+x}$，$y''=-\dfrac1{(1+x)^2}$，$y'''=\dfrac{2!}{(1+x)^3}$。
+S | 归纳得 $y^{(n)}=\dfrac{(-1)^{n-1}(n-1)!}{(1+x)^n}$，其中 $n\ge1$。
+E | 莱布尼茨公式 | 求 $y=x^2e^x$ 的 $n$ 阶导数。
+S | 由莱布尼茨公式，$(x^2e^x)^{(n)}=\sum_{k=0}^{n}C_n^k(x^2)^{(k)}(e^x)^{(n-k)}$，而 $x^2$ 的三阶及以上导数为零。
+S | 只保留 $k=0,1,2$ 三项：$y^{(n)}=x^2e^x+2nxe^x+n(n-1)e^x=e^x[x^2+2nx+n(n-1)]$。
+
+# 2-4
+E | 隐函数求导 | 求由方程 $x^3+y^3-3axy=0$ 确定的隐函数 $y(x)$ 的导数 $y'$。
+S | 两边对 $x$ 求导，把 $y$ 看作 $x$ 的函数：$3x^2+3y^2y'-3a(y+xy')=0$。
+S | 整理得 $(y^2-ax)y'=ay-x^2$，所以 $y'=\dfrac{ay-x^2}{y^2-ax}$（$y^2\ne ax$）。
+E | 参数方程求导 | 求摆线 $x=a(t-\sin t)$，$y=a(1-\cos t)$ 的导数 $\dfrac{dy}{dx}$。
+S | $\dfrac{dx}{dt}=a(1-\cos t)$，$\dfrac{dy}{dt}=a\sin t$，在 $t\ne2k\pi$ 时 $\dfrac{dx}{dt}\ne0$。
+S | 由参数方程求导公式，$\dfrac{dy}{dx}=\dfrac{a\sin t}{a(1-\cos t)}=\dfrac{1+\cos t}{\sin t}=\cot\dfrac t2$。
+
+# 2-5
+E | 求函数的微分 | 求 $y=e^{\sin x}$ 的微分。
+S | 先求导：$y'=e^{\sin x}\cos x$。
+S | 由 $dy=y'dx$，得 $dy=e^{\sin x}\cos x\,dx$。
+E | 利用微分作近似计算 | 利用微分近似计算 $\sqrt[3]{1.02}$ 的近似值。
+S | 取 $f(x)=\sqrt[3]{x}$，$x_0=1$，$\Delta x=0.02$。因为 $f(1)=1$，$f'(1)=\dfrac13$。
+S | 由 $f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$，得 $\sqrt[3]{1.02}\approx1+\dfrac13\times0.02\approx1.00667$。

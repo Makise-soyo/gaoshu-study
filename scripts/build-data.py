@@ -82,6 +82,53 @@ def read_knowledge(directory):
     return data
 
 
+def read_textbook(directory):
+    data = {}
+    for path in sorted(directory.glob('ch*.txt')):
+        current = None
+        example = None
+        for line_number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith('# '):
+                lesson_id = line[2:].strip()
+                assert lesson_id not in data, (path.name, line_number, lesson_id)
+                current = {'textbookExamples': []}
+                data[lesson_id] = current
+                example = None
+                continue
+            assert current is not None, (path.name, line_number, line)
+            kind = line[0]
+            if kind == 'E':
+                assert line.count('|') == 2, (path.name, line_number, line)
+                parts = line.split('|', 2)
+                assert parts[0].strip() == 'E', (path.name, line_number, line)
+                title, problem = parts[1].strip(), parts[2].strip()
+                assert title and problem, (path.name, line_number, line)
+                example = {'title': title, 'problem': problem, 'solution': []}
+                current['textbookExamples'].append(example)
+            elif kind in ('S', 'M'):
+                assert example is not None, (path.name, line_number, line)
+                assert line.count('|') == 1, (path.name, line_number, line)
+                parts = line.split('|', 1)
+                body = parts[1].strip()
+                assert body, (path.name, line_number, line)
+                if kind == 'S':
+                    example['solution'].append({'text': body})
+                else:
+                    example['solution'].append({'formula': body})
+            else:
+                raise AssertionError((path.name, line_number, line))
+    for lesson_id, entry in data.items():
+        examples = entry['textbookExamples']
+        assert len(examples) >= 2, (lesson_id, 'textbookExamples', len(examples))
+        for ex in examples:
+            assert ex['title'] and ex['problem'] and len(ex['solution']) >= 2, (lesson_id, ex['title'])
+            assert sum('text' in block for block in ex['solution']) >= 1, (lesson_id, ex['title'])
+    return data
+
+
 teaching = read_teaching_notes(root/'scripts/expanded-lessons.txt')
 for line in (root/'scripts/course.txt').read_text().splitlines():
  if not line:continue
@@ -105,6 +152,10 @@ for l in lessons:
     entry = knowledge[l['id']]
     l['points'] = entry['points']
     l['mustFormulas'] = entry['mustFormulas']
+textbook = read_textbook(root/'scripts/textbook')
+assert set(textbook) == {l['id'] for l in lessons}, (set(textbook) ^ {l['id'] for l in lessons})
+for l in lessons:
+    l['textbookExamples'] = textbook[l['id']]['textbookExamples']
 assert len({l['id'] for l in lessons}) == len(lessons)
 
 # ── 配套视频：B 站「一高数」高等数学（上/下）合集 ──
@@ -136,4 +187,5 @@ assert extras, 'extras missing'
 mapped=sum(1 for l in lessons if l.get('videos'))
 point_count=sum(len(l['points']) for l in lessons)
 formula_count=sum(len(l['mustFormulas']) for l in lessons)
-print(f'Built {len(chapters)} chapters, {len(lessons)} lessons, {len(lessons)*2} exercises, {point_count} knowledge points, {formula_count} must-know formulas, {mapped} lessons with videos, {len(used)} videos ({len(extras)} extras)')
+textbook_count=sum(len(l['textbookExamples']) for l in lessons)
+print(f'Built {len(chapters)} chapters, {len(lessons)} lessons, {len(lessons)*2} exercises, {point_count} knowledge points, {formula_count} must-know formulas, {textbook_count} textbook examples, {mapped} lessons with videos, {len(used)} videos ({len(extras)} extras)')

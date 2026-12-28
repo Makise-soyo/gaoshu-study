@@ -7,6 +7,7 @@ const fs=require('fs'),path=require('path'),assert=require('assert');
  for(const f of ['vendor/katex.min.js','data.js','app.js'])w.eval(fs.readFileSync(path.join(__dirname,'../dist',f),'utf8'));
  const {chapters,lessons}=w.COURSE;assert.equal(chapters.length,12);assert.equal(lessons.length,82);assert.equal(lessons.flatMap(l=>l.quiz).length,164);let mathErrors=[];
  const pointCount=lessons.reduce((n,l)=>n+l.points.length,0),formulaCount=lessons.reduce((n,l)=>n+l.mustFormulas.length,0);assert.equal(pointCount,329);assert.equal(formulaCount,366);assert(lessons.every(l=>l.points.length>=3&&l.mustFormulas.length>=3));
+ const textbookCount=lessons.reduce((n,l)=>n+l.textbookExamples.length,0);assert.equal(textbookCount,164);assert(lessons.every(l=>l.textbookExamples.length===2&&l.textbookExamples.every(ex=>ex.title&&ex.problem&&ex.solution.length>=2&&ex.solution.some(b=>b.text))));
  function go(hash){w.location.hash=hash;w.ZHIWEI.render();}
  function click(selector){let el=d.querySelector(selector);assert(el,'Missing '+selector);el.click();}
  function answer(q,value){let form=d.querySelector(`[data-quiz="${q.id}"]`);assert(form);if(q.type==='choice')form.querySelector(`input[value="${value}"]`).checked=true;else form.querySelector('.fill-input').value=value;form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));return form;}
@@ -15,6 +16,8 @@ const fs=require('fs'),path=require('path'),assert=require('assert');
   assert.equal(d.querySelectorAll('.point-list li').length,l.points.length,l.id+' points');
   assert.equal(d.querySelectorAll('.must-formula').length,l.mustFormulas.length,l.id+' formulas');
   assert(d.querySelector('#formula .must-formula-math'),l.id+' formula section');
+  assert.equal(d.querySelectorAll('#textbook .textbook-example').length,l.textbookExamples.length,l.id+' textbook examples');
+  assert([...d.querySelectorAll('#textbook .textbook-example')].every(ex=>ex.querySelector('.textbook-problem').textContent.trim()&&ex.querySelector('.textbook-solution').textContent.trim()),l.id+' textbook content');
   if(l.chapter>=7){
    assert(d.querySelector('.lesson-goal p').textContent.trim(),l.id);
    assert(d.querySelectorAll('.lesson-unit').length>=3,l.id);
@@ -47,5 +50,5 @@ const fs=require('fs'),path=require('path'),assert=require('assert');
  go('chapter/5');assert(d.querySelector('.video-flag'));assert.equal(d.querySelector('.head-links a').getAttribute('href'),'#videos/5','chapter page should deep-link to its videos');
  let withVideos=lessons.filter(l=>l.videos&&l.videos.length);assert.equal(withVideos.length,63);assert.equal(new Set([...lessons.flatMap(l=>(l.videos||[]).map(v=>v.bvid)),...w.COURSE.extras.map(v=>v.bvid)]).size,60);const distDir=path.join(__dirname,'../dist');for(const v of [...withVideos.flatMap(l=>l.videos),...w.COURSE.extras]){assert(/^BV[0-9A-Za-z]{10}$/.test(v.bvid)&&v.title&&v.duration>0,v.bvid);assert.equal(v.pic,'assets/videos/'+v.bvid+'.webp');assert(fs.statSync(path.join(distDir,v.pic)).size>2048,'cover too small or missing: '+v.pic)}assert.equal(fs.readdirSync(path.join(distDir,'assets/videos')).filter(f=>f.endsWith('.webp')).length,60,'should ship 60 local covers');
  go('bad-route');assert(d.querySelector('.not-found'));assert.equal(mathErrors.length,0,mathErrors.join('\n'));assert.equal(errors.length,0,errors.join('\n'));
- console.log('PASS: 12 chapters, 82 lessons, 329 knowledge points, 366 must-know formulas, 164 answer submissions, all formulas, wrong-answer correction, bookmarks, progress persistence, volume filters, search, chapter practice, four dynamic graphs, fraction input, unknown routes, formula handbook views, 60 Bilibili videos mapped to 63 lessons with local covers, inline player, deep-linked video chapters and video page.');dom.window.close();
+ console.log('PASS: 12 chapters, 82 lessons, 329 knowledge points, 366 must-know formulas, 164 textbook examples, 164 answer submissions, all formulas, wrong-answer correction, bookmarks, progress persistence, volume filters, search, chapter practice, four dynamic graphs, fraction input, unknown routes, formula handbook views, 60 Bilibili videos mapped to 63 lessons with local covers, inline player, deep-linked video chapters and video page.');dom.window.close();
 })().catch(e=>{console.error(e);process.exit(1)});

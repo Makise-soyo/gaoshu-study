@@ -1,0 +1,39 @@
+# 4-1
+E | 直接利用积分性质 | 求不定积分 $\int\left(2^x+x^2-\dfrac1x\right)dx$。
+S | 由不定积分的线性性质，原式 $=\int2^xdx+\int x^2dx-\int\dfrac1xdx$。
+S | 分别积分得 $\dfrac{2^x}{\ln2}+\dfrac{x^3}{3}-\ln\lvert x\rvert+C$。
+E | 由切线斜率求曲线 | 已知曲线 $y=f(x)$ 上任一点处的切线斜率为 $3x^2$，且曲线过点 $(0,1)$，求曲线方程。
+S | 由题意 $f'(x)=3x^2$，所以 $f(x)=\int3x^2dx=x^3+C$。
+S | 代入 $f(0)=1$，得 $C=1$，故曲线方程为 $y=x^3+1$。
+
+# 4-2
+E | 第一类换元法 | 求不定积分 $\int\dfrac{dx}{x(1+2\ln x)}$。
+S | 令 $u=1+2\ln x$，则 $du=\dfrac{2}{x}dx$，即 $\dfrac{dx}{x}=\dfrac12du$。
+S | 原式 $=\dfrac12\int\dfrac{du}{u}=\dfrac12\ln\lvert u\rvert+C=\dfrac12\ln\lvert1+2\ln x\rvert+C$。
+E | 第二类换元法 | 求不定积分 $\int\sqrt{a^2-x^2}\,dx$，其中 $a>0$。
+S | 令 $x=a\sin t$，$t\in\left(-\dfrac\pi2,\dfrac\pi2\right)$，则 $dx=a\cos t\,dt$，$\sqrt{a^2-x^2}=a\cos t$。
+S | 原式 $=a^2\int\cos^2t\,dt=\dfrac{a^2}{2}(t+\sin t\cos t)+C=\dfrac{a^2}{2}\arcsin\dfrac xa+\dfrac x2\sqrt{a^2-x^2}+C$。
+
+# 4-3
+E | 分部积分求对数函数的积分 | 求不定积分 $\int\ln x\,dx$。
+S | 取 $u=\ln x$，$dv=dx$，则 $du=\dfrac1xdx$，$v=x$。
+S | 由分部积分公式，原式 $=x\ln x-\int x\cdot\dfrac1xdx=x\ln x-x+C$。
+E | 循环分部积分 | 求不定积分 $\int e^x\sin x\,dx$。
+S | 记 $I=\int e^x\sin x\,dx$。取 $u=\sin x$，$dv=e^xdx$，则 $I=e^x\sin x-\int e^x\cos x\,dx$。
+S | 对后一项再分部积分得 $\int e^x\cos x\,dx=e^x\cos x+\int e^x\sin x\,dx$，故 $I=e^x\sin x-e^x\cos x-I$，解得 $I=\dfrac{e^x(\sin x-\cos x)}{2}+C$。
+
+# 4-4
+E | 有理函数的部分分式 | 求不定积分 $\int\dfrac{dx}{(x-1)(x+2)}$。
+S | 设 $\dfrac1{(x-1)(x+2)}=\dfrac13\left(\dfrac1{x-1}-\dfrac1{x+2}\right)$。
+S | 积分得 $\dfrac13\left(\ln\lvert x-1\rvert-\ln\lvert x+2\rvert\right)+C=\dfrac13\ln\left\lvert\dfrac{x-1}{x+2}\right\rvert+C$。
+E | 配方与拆分分子 | 求不定积分 $\int\dfrac{x+1}{x^2-4x+8}dx$。
+S | 令分子 $x+1=(x-2)+3$，分母 $x^2-4x+8=(x-2)^2+4$。
+S | 原式 $=\dfrac12\ln(x^2-4x+8)+\dfrac32\int\dfrac{dx}{(x-2)^2+4}=\dfrac12\ln(x^2-4x+8)+\dfrac32\arctan\dfrac{x-2}{2}+C$。
+
+# 4-5
+E | 配方后使用积分表 | 求不定积分 $\int\dfrac{dx}{x^2+2x+5}$。
+S | 分母配方：$x^2+2x+5=(x+1)^2+4$，符合积分表中的反正切型公式。
+S | 原式 $=\int\dfrac{d(x+1)}{(x+1)^2+2^2}=\dfrac12\arctan\dfrac{x+1}{2}+C$。
+E | 根式配方后查表 | 求不定积分 $\int\dfrac{dx}{\sqrt{3+2x-x^2}}$。
+S | 根号内配方：$3+2x-x^2=4-(x-1)^2$。
+S | 令 $u=x-1$，套用反正弦型公式得原式 $=\arcsin\dfrac{x-1}{2}+C$。

@@ -1,0 +1,23 @@
+# 6-1
+E | 变速直线运动的路程 | 一质点做直线运动，速度 $v(t)=t^2+1$（单位：m/s），求它在 $0\le t\le2$ 内所经过的路程。
+S | 取时间微元 $[t,t+dt]$，在微元内可把速度近似看作常数，路程微元 $ds=v(t)dt=(t^2+1)dt$。
+S | 对微元积分得 $s=\int_0^2(t^2+1)dt=\left[\dfrac{t^3}{3}+t\right]_0^2=\dfrac83+2=\dfrac{14}{3}$（m）。
+E | 变密度细杆的质量 | 一根长为 $l$ 的细杆放在 $x$ 轴上，区间 $[0,l]$，线密度 $\rho(x)=kx$，求细杆质量。
+S | 在 $[x,x+dx]$ 上，质量微元 $dm=\rho(x)dx=kx\,dx$。
+S | 积分得 $m=\int_0^lkx\,dx=\left[\dfrac{kx^2}{2}\right]_0^l=\dfrac{kl^2}{2}$。
+
+# 6-2
+E | 求椭圆的面积 | 求由椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 所围图形的面积。
+S | 由对称性，只计算第一象限部分再乘 $4$。上半椭圆 $y=\dfrac ba\sqrt{a^2-x^2}$，$x\in[0,a]$。
+S | $A=4\int_0^a\dfrac ba\sqrt{a^2-x^2}\,dx=\dfrac{4b}{a}\cdot\dfrac{\pi a^2}{4}=\pi ab$。
+E | 求旋转体的体积 | 求由曲线 $y=x^2$ 与直线 $y=x$ 围成的图形绕 $x$ 轴旋转所成旋转体的体积。
+S | 两曲线交点为 $(0,0)$ 与 $(1,1)$，在 $[0,1]$ 上 $x\ge x^2$。
+S | 由圆盘法，$V=\pi\int_0^1\left[x^2-(x^2)^2\right]dx=\pi\left[\dfrac{x^3}{3}-\dfrac{x^5}{5}\right]_0^1=\dfrac{2\pi}{15}$。
+
+# 6-3
+E | 抽水做功 | 一个顶点在下、池口半径为 $R$、深为 $H$ 的圆锥形水池装满水，求把水全部抽到池口所做的功。
+S | 取距池底高度为 $y$ 的水平薄层，其半径 $r=\dfrac{R(H-y)}{H}$，体积微元 $dV=\pi r^2dy=\dfrac{\pi R^2(H-y)^2}{H^2}dy$。
+S | 抽到池口需提升高度 $y$，做功微元 $dW=\rho gy\,dV$，故 $W=\dfrac{\rho g\pi R^2}{H^2}\int_0^Hy(H-y)^2dy=\dfrac{\rho g\pi R^2H^2}{12}$。
+E | 静水压力 | 一块宽为 $b$、高为 $h$ 的矩形闸门竖直放置，上边与水面齐平，求水对闸门一侧的压力。
+S | 取距水面深度为 $y$ 的水平窄条，面积微元 $dA=b\,dy$，该处压强为 $p=\rho gy$。
+S | 压力微元 $dF=\rho gy\cdot b\,dy$，积分得 $F=\int_0^h\rho gby\,dy=\dfrac{\rho gbh^2}{2}$。

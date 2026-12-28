@@ -1,0 +1,80 @@
+# 1-1
+E | 求函数定义域 | 求函数 $f(x)=\sqrt{1-x^2}+\dfrac{1}{\sqrt{x+1}}$ 的定义域。
+S | 根号内需非负，分母中的根式还需为正，因此 $1-x^2\ge 0$ 且 $x+1>0$。
+M | \begin{cases}1-x^2\ge 0\\x+1>0\end{cases}\iff -1<x\le 1
+S | 所以定义域为 $(-1,1]$。
+E | 复合函数的分解 | 设 $f(x)=e^x$，$g(x)=\sin x$，分别求 $f[g(x)]$ 与 $g[f(x)]$。
+S | 按“内层先算、外层再作用”的顺序代入：$f[g(x)]=e^{g(x)}=e^{\sin x}$，$g[f(x)]=\sin[f(x)]=\sin(e^x)$。
+S | 两者定义域都为 $\mathbb R$，但对应关系不同，说明复合次序一般不能交换。
+
+# 1-2
+E | 用定义证明数列极限 | 用 $\varepsilon-N$ 定义证明 $\lim\limits_{n\to\infty}\dfrac{n+1}{n}=1$。
+S | 对任意 $\varepsilon>0$，考察 $\left\lvert\dfrac{n+1}{n}-1\right\rvert=\dfrac1n$。要使 $\dfrac1n<\varepsilon$，只需 $n>\dfrac1\varepsilon$。
+S | 取 $N=\left\lfloor\dfrac1\varepsilon\right\rfloor$，当 $n>N$ 时就有 $\left\lvert\dfrac{n+1}{n}-1\right\rvert<\varepsilon$，故极限为 $1$。
+E | 等比数列的极限 | 用定义证明 $\lim\limits_{n\to\infty}\dfrac{1}{2^n}=0$。
+S | 对任意 $0<\varepsilon<1$，由 $\dfrac1{2^n}<\varepsilon$ 得 $2^n>\dfrac1\varepsilon$，即 $n>\log_2\dfrac1\varepsilon$。
+S | 取 $N=\left\lfloor\log_2\dfrac1\varepsilon\right\rfloor+1$，当 $n>N$ 时 $\left\lvert\dfrac1{2^n}-0\right\rvert<\varepsilon$，故极限为 $0$。
+
+# 1-3
+E | 用定义证明函数极限 | 用 $\varepsilon-\delta$ 定义证明 $\lim\limits_{x\to2}(3x-2)=4$。
+S | 对任意 $\varepsilon>0$，要使 $\lvert(3x-2)-4\rvert=3\lvert x-2\rvert<\varepsilon$，只需 $\lvert x-2\rvert<\dfrac\varepsilon3$。
+S | 取 $\delta=\dfrac\varepsilon3>0$，当 $0<\lvert x-2\rvert<\delta$ 时就有 $\lvert(3x-2)-4\rvert<\varepsilon$，故极限为 $4$。
+E | 左右极限与分段函数 | 设 $f(x)=\begin{cases}x-1,&x<0\\0,&x=0\\x+1,&x>0\end{cases}$，讨论 $\lim\limits_{x\to0}f(x)$ 是否存在。
+S | 左极限 $\lim\limits_{x\to0^-}f(x)=\lim\limits_{x\to0^-}(x-1)=-1$，右极限 $\lim\limits_{x\to0^+}f(x)=\lim\limits_{x\to0^+}(x+1)=1$。
+S | 左右极限都存在但不相等，所以 $\lim\limits_{x\to0}f(x)$ 不存在。
+
+# 1-4
+E | 无穷小与有界量乘积 | 求 $\lim\limits_{x\to0}x\sin\dfrac1x$。
+S | 因为 $\left\lvert\sin\dfrac1x\right\rvert\le 1$，所以 $\sin\dfrac1x$ 在 $x\ne0$ 时有界；又 $\lim\limits_{x\to0}x=0$。
+S | 由“无穷小乘有界量仍为无穷小”，得 $\lim\limits_{x\to0}x\sin\dfrac1x=0$。
+E | 无穷大与无界量的区别 | 讨论 $f(x)=x\cos x$ 在 $x\to+\infty$ 时是否为无穷大。
+S | 取 $x_n=2n\pi$，则 $f(x_n)=2n\pi\to+\infty$；但取 $y_n=2n\pi+\dfrac\pi2$，则 $f(y_n)=0$。
+S | 当 $x\to+\infty$ 时函数值并不恒趋于无穷大，因此 $f(x)$ 无界但不是无穷大。
+
+# 1-5
+E | 有理分式的极限 | 求 $\lim\limits_{x\to2}\dfrac{x^2-4}{x^2-3x+2}$。
+S | 分子分母都趋于 $0$，先因式分解消去公因式：$\dfrac{x^2-4}{x^2-3x+2}=\dfrac{(x-2)(x+2)}{(x-1)(x-2)}=\dfrac{x+2}{x-1}$。
+S | 再代入 $x=2$，得极限 $\dfrac{2+2}{2-1}=4$。
+E | 无穷远处的有理分式 | 求 $\lim\limits_{x\to\infty}\dfrac{2x^3+x^2-1}{3x^3-x+2}$。
+S | 分子分母同除以最高次幂 $x^3$，得 $\dfrac{2+\frac1x-\frac1{x^3}}{3-\frac1{x^2}+\frac2{x^3}}$。
+S | 令 $x\to\infty$，含 $\frac1x$ 的项都趋于 $0$，所以极限为 $\dfrac23$。
+
+# 1-6
+E | 重要极限求三角型极限 | 求 $\lim\limits_{x\to0}\dfrac{\sin 2x}{\sin 3x}$。
+S | 将式子配成重要极限形式：$\dfrac{\sin 2x}{\sin 3x}=\dfrac{\sin 2x}{2x}\cdot\dfrac{3x}{\sin 3x}\cdot\dfrac23$。
+S | 因为 $\lim\limits_{x\to0}\dfrac{\sin 2x}{2x}=1$，$\lim\limits_{x\to0}\dfrac{3x}{\sin 3x}=1$，所以原式 $=\dfrac23$。
+E | 重要极限求幂指型极限 | 求 $\lim\limits_{x\to\infty}\left(1-\dfrac1x\right)^x$。
+S | 化为标准形式：$\left(1-\dfrac1x\right)^x=\left[\left(1+\dfrac1{-x}\right)^{-x}\right]^{-1}$。
+S | 令 $t=-x\to\infty$，括号内趋于 $e$，所以原式 $=e^{-1}$。
+
+# 1-7
+E | 等价无穷小替换 | 求 $\lim\limits_{x\to0}\dfrac{1-\cos x}{x\sin x}$。
+S | 当 $x\to0$ 时，$1-\cos x\sim\dfrac{x^2}{2}$，$\sin x\sim x$。
+S | 原式 $=\lim\limits_{x\to0}\dfrac{\frac{x^2}{2}}{x\cdot x}=\dfrac12$。
+E | 无穷小的阶 | 当 $x\to0$ 时，比较 $\sqrt{1+x}-1$ 与 $x$ 的阶。
+S | 有理化得 $\sqrt{1+x}-1=\dfrac{(1+x)-1}{\sqrt{1+x}+1}=\dfrac{x}{\sqrt{1+x}+1}$。
+S | 因此 $\lim\limits_{x\to0}\dfrac{\sqrt{1+x}-1}{x}=\dfrac12$，两者是同阶无穷小，且 $\sqrt{1+x}-1\sim\dfrac{x}{2}$。
+
+# 1-8
+E | 可去间断点 | 讨论 $f(x)=\dfrac{x^2-1}{x-1}$ 在 $x=1$ 处的连续性，并补充定义使其连续。
+S | $f(x)$ 在 $x=1$ 处无定义；当 $x\ne1$ 时 $f(x)=x+1$，所以 $\lim\limits_{x\to1}f(x)=2$。
+S | 极限存在但函数值不存在，故 $x=1$ 是可去间断点；补充 $f(1)=2$ 后函数在 $x=1$ 连续。
+E | 跳跃间断点 | 讨论 $f(x)=\begin{cases}x-1,&x<0\\x+1,&x\ge0\end{cases}$ 在 $x=0$ 处的连续性。
+S | $\lim\limits_{x\to0^-}f(x)=\lim\limits_{x\to0^-}(x-1)=-1$，$\lim\limits_{x\to0^+}f(x)=\lim\limits_{x\to0^+}(x+1)=1$。
+S | 左右极限存在但不相等，故 $x=0$ 是跳跃间断点。
+
+# 1-9
+E | 利用连续性求极限 | 求 $\lim\limits_{x\to0}\dfrac{\ln(1+x)}{x}$。
+S | 当 $x\to0$ 时，$1+x>0$，利用对数的连续性与重要极限：$\dfrac{\ln(1+x)}{x}=\ln(1+x)^{\frac1x}$。
+S | 因为 $\lim\limits_{x\to0}(1+x)^{\frac1x}=e$，且 $\ln$ 连续，所以原式 $=\ln e=1$。
+E | 根式差的有理化 | 求 $\lim\limits_{x\to0}\dfrac{\sqrt{1+x^2}-1}{x^2}$。
+S | 分子有理化：$\sqrt{1+x^2}-1=\dfrac{x^2}{\sqrt{1+x^2}+1}$。
+S | 所以原式 $=\lim\limits_{x\to0}\dfrac{1}{\sqrt{1+x^2}+1}=\dfrac12$。
+
+# 1-10
+E | 零点存在定理 | 证明方程 $x^5-2x-1=0$ 在区间 $(1,2)$ 内至少有一个实根。
+S | 设 $f(x)=x^5-2x-1$，它是多项式函数，在闭区间 $[1,2]$ 上连续。
+S | 计算得 $f(1)=1-2-1=-2<0$，$f(2)=32-4-1=27>0$，由零点存在定理，存在 $\xi\in(1,2)$ 使 $f(\xi)=0$。
+E | 介值定理的应用 | 设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(a)\ne f(b)$。证明存在 $\xi\in(a,b)$，使 $f(\xi)=\dfrac{f(a)+2f(b)}{3}$。
+S | 设 $m,M$ 分别为 $f(x)$ 在 $[a,b]$ 上的最小值和最大值，则 $m\le f(a)\le M$，$m\le f(b)\le M$。
+S | 于是 $m\le\dfrac{f(a)+2f(b)}{3}\le M$，由介值定理，存在 $\xi\in[a,b]$ 使 $f(\xi)=\dfrac{f(a)+2f(b)}{3}$；因端点值不等于该值，故 $\xi\in(a,b)$。
