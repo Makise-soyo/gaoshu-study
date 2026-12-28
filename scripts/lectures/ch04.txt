@@ -1,0 +1,162 @@
+# 4-1
+? 理解原函数与不定积分的概念，熟记基本积分表，能利用线性性质计算简单不定积分，并知道原函数存在定理。
+@ 不定积分是“求导的逆运算”
+若在区间 $I$ 上 $F'(x)=f(x)$，则称 $F(x)$ 是 $f(x)$ 的一个原函数。$f(x)$ 的全体原函数称为 $f(x)$ 的不定积分，记作
+= \int f(x)\,dx=F(x)+C
+其中 $C$ 是任意常数。不定积分的结果是一族函数，求导后应回到被积函数。例如 $\int x^2\,dx=\frac{x^3}3+C$，因为 $(\frac{x^3}3+C)'=x^2$。常数 $C$ 不能漏，它是“全体原函数”的标志。
+@ 原函数存在定理与结构
+若 $f$ 在区间上连续，则 $f$ 在该区间上一定有原函数。若 $F$ 与 $G$ 都是 $f$ 的原函数，则 $(F-G)'=0$，在区间上 $F-G$ 为常数，所以任意两个原函数只相差一个常数。初等函数的原函数不一定是初等函数，例如 $\int e^{-x^2}dx$、$\int\frac{\sin x}xdx$ 都不能用初等函数表示，这不影响它们作为积分存在。
+@ 基本积分表
+由基本求导公式逆推得到，必须熟练：
+= \begin{gathered}\int k\,dx=kx+C,\quad \int x^\mu dx=\frac{x^{\mu+1}}{\mu+1}+C\ (\mu\ne-1),\quad \int\frac{dx}{x}=\ln\lvert x\rvert+C\\ \int e^xdx=e^x+C,\quad \int a^xdx=\frac{a^x}{\ln a}+C\\ \int\sin x\,dx=-\cos x+C,\quad \int\cos x\,dx=\sin x+C\\ \int\sec^2x\,dx=\tan x+C,\quad \int\frac{dx}{1+x^2}=\arctan x+C\\ \int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+C,\quad \int\sec x\tan x\,dx=\sec x+C\end{gathered}
+@ 不定积分的线性性质
+= \int[af(x)+bg(x)]\,dx=a\int f(x)\,dx+b\int g(x)\,dx
+和差可以逐项积分，常数因子可以提到积分号外。但乘积和商的积分不能拆成积分的乘积或商：$\int fg\,dx\ne(\int f\,dx)(\int g\,dx)$。遇到分式先拆分或化简，遇到根式先写成分数指数幂。
+@ 直接积分法的步骤与检验
+第一步，把被积函数变形为基本积分表中的项；第二步，逐项套公式；第三步，只写一个统一常数 $C$。检验方法是把结果求导，看是否等于被积函数；若含参数，还要检查分母是否为零。例如 $\int\frac{x^2+1}{x^2}dx=\int(1+\frac1{x^2})dx=x-\frac1x+C$。
+@ 原函数与曲线的切线
+若已知曲线在点 $x$ 处的切线斜率为 $f(x)$，则曲线方程为 $y=\int f(x)dx=F(x)+C$，利用过某点的条件确定 $C$。例如切线斜率 $2x$，则 $y=x^2+C$，过 $(1,2)$ 得 $C=1$，曲线为 $y=x^2+1$。这类题的关键是分清“斜率函数”与被求曲线。
+! 求 $\int\left(3\sqrt x-\dfrac{2}{x}+\dfrac{1}{1+x^2}\right)dx$。
+把根式写成幂函数 $\sqrt x=x^{1/2}$，然后逐项积分：
+= 3\cdot\frac{x^{3/2}}{3/2}-2\ln\lvert x\rvert+\arctan x+C
+即
+= 2x^{3/2}-2\ln\lvert x\rvert+\arctan x+C
+求导检验：$\frac{d}{dx}(2x^{3/2})=3x^{1/2}=3\sqrt x$，其余两项也分别对应原被积函数，正确。
+% 已知曲线 $y=f(x)$ 上任一点处的切线斜率为 $2x$，且曲线经过点 $(1,2)$，求曲线方程。
+由题意 $y'=2x$，所以
+= y=\int2x\,dx=x^2+C
+代入 $x=1,y=2$，得 $2=1+C$，故 $C=1$。
+所以曲线方程为 $y=x^2+1$。注意常数 $C$ 要通过过点条件确定，不能保留。
+
+# 4-2
+? 掌握第一类和第二类换元积分法，能识别复合求导结构并正确换元、回代，掌握常见三角代换。
+@ 第一类换元法
+若被积表达式可写成 $f[\varphi(x)]\varphi'(x)dx$，令 $u=\varphi(x)$，则 $du=\varphi'(x)dx$，于是
+= \int f[\varphi(x)]\varphi'(x)\,dx=\int f(u)\,du=F(u)+C=F[\varphi(x)]+C
+它是复合函数求导的逆运算，也叫“凑微分法”。关键是看出来原式中藏着一个函数及其导数：例如 $\int\cos2x\,dx=\frac12\int\cos2x\,d(2x)=\frac12\sin2x+C$。
+@ 常见凑微分形式
+要熟悉以下对应：
+= \begin{gathered}x\,dx=\frac12d(x^2),\quad \frac{dx}{x}=d(\ln x),\quad \frac{dx}{\sqrt x}=2d(\sqrt x)\\ e^xdx=d(e^x),\quad \cos x\,dx=d(\sin x),\quad \sin x\,dx=-d(\cos x)\\ \frac{dx}{1+x^2}=d(\arctan x),\quad \frac{dx}{\sqrt{1-x^2}}=d(\arcsin x)\end{gathered}
+遇到 $\frac{1}{x\ln x}$、$\frac{2x}{1+x^2}$ 这类结构，优先尝试把分母或内部函数设为 $u$。
+@ 第二类换元法
+当被积函数含根式或不易直接凑微分时，主动令 $x=\varphi(t)$，且 $\varphi'(t)\ne0$，则
+= \int f(x)\,dx=\int f[\varphi(t)]\varphi'(t)\,dt
+积分后再把 $t=\varphi^{-1}(x)$ 回代。常见三角代换：含 $\sqrt{a^2-x^2}$ 令 $x=a\sin t$；含 $\sqrt{a^2+x^2}$ 令 $x=a\tan t$；含 $\sqrt{x^2-a^2}$ 令 $x=a\sec t$。换元后要同步换掉 $dx$，并用直角三角形回代。
+@ 三角代换的还原
+以 $x=a\sin t$ 为例，$t\in(-\frac\pi2,\frac\pi2)$，则 $\sqrt{a^2-x^2}=a\cos t$，$dx=a\cos t\,dt$。积分结果含 $t$ 时，由 $\sin t=\frac xa$ 得 $t=\arcsin\frac xa$，或画直角三角形求 $\cos t=\frac{\sqrt{a^2-x^2}}a$、$\tan t=\frac{x}{\sqrt{a^2-x^2}}$。别忘积分后的回代。
+@ 根式代换与倒代换
+遇到 $\sqrt[n]{ax+b}$ 时令 $t=\sqrt[n]{ax+b}$，可把根式有理化；遇到分母含 $x$ 的高次或 $\sqrt{x^2\pm a^2}$ 的某些分式，可尝试倒代换 $x=\frac1t$。换元的选择不唯一，原则是换元后更容易积分；换元过程中要注意 $t$ 的取值范围，尤其是反正弦、正切的主值区间。
+@ 换元后的检查
+做完换元积分后，先对结果关于原变量求导，看是否还原被积函数。第一类换元容易漏掉系数（如 $d(2x)=2dx$ 产生的 $\frac12$）；第二类换元容易出现符号错误，例如 $\sqrt{a^2-x^2}$ 在 $t\in(-\frac\pi2,\frac\pi2)$ 上取 $a\cos t$ 为正。还要检查定义域，例如 $\int\frac{dx}{x}$ 的结果用 $\ln\lvert x\rvert$。
+! 求 $\int\dfrac{2x}{1+x^2}\,dx$。
+观察到分子 $2x$ 正好是分母内部 $1+x^2$ 的导数，凑微分：
+= \frac{2x}{1+x^2}dx=\frac{d(1+x^2)}{1+x^2}
+令 $u=1+x^2$，则原式 $=\int\frac{du}u=\ln\lvert u\rvert+C$。
+回代得
+= \ln(1+x^2)+C
+% 求 $\int\sqrt{a^2-x^2}\,dx$（$a>0$）。
+令 $x=a\sin t$，$t\in(-\frac\pi2,\frac\pi2)$，则 $dx=a\cos t\,dt$，$\sqrt{a^2-x^2}=a\cos t$。
+原式化为
+= \int a^2\cos^2t\,dt=a^2\int\frac{1+\cos2t}{2}dt=\frac{a^2}2\left(t+\frac{\sin2t}{2}\right)+C
+由 $\sin t=\frac xa$，$\sin2t=2\sin t\cos t=\frac{2x\sqrt{a^2-x^2}}{a^2}$，$t=\arcsin\frac xa$。
+回代得
+= \frac{a^2}2\arcsin\frac xa+\frac x2\sqrt{a^2-x^2}+C
+
+# 4-3
+? 掌握分部积分公式，能按“反对幂指三”选择 $u$ 与 $dv$，处理循环积分和需要多次分部的情形。
+@ 分部积分公式
+由乘积求导法则 $(uv)'=u'v+uv'$ 两边积分并移项，得到
+= \int u\,dv=uv-\int v\,du
+使用时分两步：把被积表达式拆成 $u$ 与 $dv$ 的乘积，使 $v$ 容易求出；代入公式后，希望新的积分 $\int v\,du$ 比原积分更简单。拆法不唯一，选错会使积分更复杂，需要换一种拆法。
+@ 如何选 $u$ 和 $dv$
+常用口诀“反对幂指三”：反三角函数、对数函数、幂函数、指数函数、三角函数，排在前面的优先选作 $u$，排在后面的优先选作 $dv$。例如 $\int x e^x dx$ 取 $u=x$，$dv=e^xdx$；$\int x\ln x\,dx$ 取 $u=\ln x$，$dv=x\,dx$；$\int e^x\sin x\,dx$ 两者都可，需要分部两次后解方程。
+@ 循环积分与解方程
+对 $\int e^x\sin x\,dx$ 或 $\int\sec^3x\,dx$ 这类积分，分部后原积分再次出现。设所求积分为 $I$，经过两次分部得到 $I=uv-\cdots-I$ 的形式，移项得 $2I=uv-\cdots$，即可解出 $I$。使用这种“循环法”时，两次分部要选同一类型作为 $u$，符号和系数要核对，最后别忘加 $C$。
+@ 需要多次分部的情形
+当 $u$ 是多项式时，每分部一次多项式次数降低一次，因此可能要连续分部。例如 $\int x^2e^xdx$ 需要两次；$\int x^3\sin x\,dx$ 需要三次。也可以在第一次分部后用表格法（逐次求导、逐次积分，注意正负交错）快速写出结果，但考试书写仍要体现分部过程。
+@ 分部积分与换元结合
+有些积分需要先换元再分部，例如 $\int\ln(\sin x)\,dx$ 通常无法初等表示，但 $\int\arctan\sqrt x\,dx$ 可先令 $t=\sqrt x$ 化简，再用分部。遇到 $e^{\sqrt x}$、$\ln(1+x)$ 等，先换元把内部复杂部分变成简单变量，再决定是否分部。
+@ 检验与常见陷阱
+分部积分最容易错在符号：$\int vdu$ 前面是减号；选择 $u$ 与 $dv$ 后，$du$ 是 $u$ 的微分，$v$ 是 $dv$ 的原函数，不要漏掉 $dx$ 与 $du$ 的转换。求完后对结果求导检验。若结果中出现原积分，应移项合并，而不是继续无止境地分部。
+! 求 $\int x e^x\,dx$。
+按“幂指三”顺序，取 $u=x$，$dv=e^xdx$，则 $du=dx$，$v=e^x$。
+代入公式：
+= \int x e^xdx=xe^x-\int e^xdx=xe^x-e^x+C
+求导检验：$(xe^x-e^x)'=e^x+xe^x-e^x=xe^x$，正确。
+% 求 $I=\int e^x\sin x\,dx$。
+取 $u=\sin x$，$dv=e^xdx$，则 $du=\cos x\,dx$，$v=e^x$，得
+= I=e^x\sin x-\int e^x\cos x\,dx
+对后一积分再分部，取 $u=\cos x$，$dv=e^xdx$，则 $du=-\sin x\,dx$，$v=e^x$，得
+= \int e^x\cos x\,dx=e^x\cos x+\int e^x\sin x\,dx=e^x\cos x+I
+代回：
+= I=e^x\sin x-e^x\cos x-I
+移项解出
+= I=\frac{e^x(\sin x-\cos x)}2+C
+
+# 4-4
+? 能把有理函数化为多项式与真分式之和，正确使用部分分式分解，并把各类简单分式积分出来。
+@ 有理函数的结构
+有理函数是两个多项式之商 $\frac{P(x)}{Q(x)}$。若分子次数小于分母次数，称为真分式；否则称为假分式。先用多项式长除法把假分式化为“多项式 $+$ 真分式”，多项式部分可直接积分。例如 $\frac{x^3}{x^2+1}=x-\frac{x}{x^2+1}$。接下来只需处理真分式。
+@ 分母因式分解与部分分式
+把分母在实数范围内分解为一次因式与不可约二次因式的乘积。对每个因式按重数写出部分分式：
+= \begin{gathered}\frac{P_m(x)}{(x-a)^k}\to\frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\cdots+\frac{A_k}{(x-a)^k}\\ \frac{p x+q}{(x^2+bx+c)^k}\to\frac{B_1x+C_1}{x^2+bx+c}+\cdots+\frac{B_kx+C_k}{(x^2+bx+c)^k}\end{gathered}
+其中 $x^2+bx+c$ 满足判别式 $\Delta<0$ 不可约。待定系数通过去分母后比较系数或代入特殊值求出。
+@ 四类基本分式的积分
+部分分式分解后只出现以下几类：
+= \begin{gathered}\int\frac{dx}{x-a}=\ln\lvert x-a\rvert+C,\quad \int\frac{dx}{(x-a)^k}=\frac{(x-a)^{1-k}}{1-k}+C\ (k\ne1)\\ \int\frac{x\,dx}{x^2+bx+c}=\frac12\ln(x^2+bx+c)-\frac b2\int\frac{dx}{x^2+bx+c}\\ \int\frac{dx}{x^2+bx+c}=\frac{2}{\sqrt{4c-b^2}}\arctan\frac{2x+b}{\sqrt{4c-b^2}}+C\end{gathered}
+二次不可约分式的分子先配成“分母导数 $+$ 常数”，再分别用对数和反正切积分。
+@ 待定系数的技巧
+去分母后，可以代入使分母因式为零的特殊值快速求系数，其余系数再比较同次幂系数。对于二次不可约因式，分子一般设为一次式 $Bx+C$，不能只设常数。若分母有重复因式，必须把各次幂都写出来，例如 $(x-1)^2$ 对应 $\frac{A}{x-1}+\frac{B}{(x-1)^2}$，不能只写一项。
+@ 三角有理式与万能代换
+对于由 $\sin x,\cos x$ 的有理式构成的积分，可令 $t=\tan\frac x2$，则 $\sin x=\frac{2t}{1+t^2}$，$\cos x=\frac{1-t^2}{1+t^2}$，$dx=\frac{2dt}{1+t^2}$，从而化为有理函数积分。这个方法万能但计算量常较大，能用其他方法（如凑微分、恒等变形）时优先用更简单的方法。
+@ 积分后的检查与分式拆分技巧
+求出部分分式后，最好把结果乘回去验证分解是否正确；积分完成后求导检验。对于简单分式可以先观察：$\frac{1}{x^2-1}=\frac12(\frac1{x-1}-\frac1{x+1})$，$\frac1{x(x+1)}=\frac1x-\frac1{x+1}$。这类裂项在积分和级数中都非常常用。
+! 求 $\int\dfrac{1}{x^2-1}\,dx$。
+分母因式分解为 $(x-1)(x+1)$，设
+= \frac1{x^2-1}=\frac{A}{x-1}+\frac{B}{x+1}
+去分母得 $1=A(x+1)+B(x-1)$。令 $x=1$ 得 $A=\frac12$；令 $x=-1$ 得 $B=-\frac12$。
+于是
+= \int\frac{dx}{x^2-1}=\frac12\int\frac{dx}{x-1}-\frac12\int\frac{dx}{x+1}
+= \frac12(\ln\lvert x-1\rvert-\ln\lvert x+1\rvert)+C=\frac12\ln\left\lvert\frac{x-1}{x+1}\right\rvert+C
+% 求 $\int\dfrac{2x+3}{x^2+2x+5}\,dx$。
+分母不可约（判别式 $4-20<0$）。先配方：$x^2+2x+5=(x+1)^2+4$。
+再改写分子：
+= 2x+3=2(x+1)+1
+于是
+= \int\frac{2(x+1)+1}{(x+1)^2+4}dx=\int\frac{2(x+1)}{(x+1)^2+4}dx+\int\frac{dx}{(x+1)^2+4}
+= \ln[(x+1)^2+4]+\frac12\arctan\frac{x+1}{2}+C
+
+# 4-5
+? 了解积分表的结构和使用方法，能通过配方、换元、拆分把积分化为表中标准形式，并知道查表后要回代原变量。
+@ 积分表的作用与结构
+积分表把常见类型的不定积分按被积函数分类列出，如含 $a+bx$、含 $\sqrt{a^2-x^2}$、含三角函数、含指数函数等。遇到无法直接凑微分或分部的大型积分，可以查表。但查表前必须把被积表达式整理成表中的标准形式，确定每个参数的值，并检查定义域和参数条件。
+@ 化为标准形式的常用手段
+第一步，看是否有线性结构 $ax+b$，通过简单换元 $t=ax+b$ 化为单变量；第二步，看到二次式先配方，如 $x^2+4x+1=(x+2)^2-3$；第三步，把根式写成标准形式 $\sqrt{a^2-u^2}$、$\sqrt{u^2+a^2}$、$\sqrt{u^2-a^2}$；第四步，把系数提出，使 $u$ 的系数为 $1$。变形后用 $du$ 替换 $dx$ 时，别忘了乘上 $\frac1a$ 之类的系数。
+@ 含二次根式的常见标准形式
+积分表中常见：
+= \int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C,\qquad \int\frac{dx}{a^2+x^2}=\frac1a\arctan\frac xa+C
+= \int\sqrt{a^2-x^2}\,dx=\frac x2\sqrt{a^2-x^2}+\frac{a^2}2\arcsin\frac xa+C
+= \int\frac{dx}{\sqrt{x^2\pm a^2}}=\ln\left\lvert x+\sqrt{x^2\pm a^2}\right\rvert+C
+遇到 $x^2+bx+c$ 先配方成 $(x+\frac b2)^2+\cdots$，再用以上公式。
+@ 查表后的回代与检验
+通常先令 $u=x+2$，查表得到关于 $u$ 的结果，再把 $u=x+2$ 代回，得到关于 $x$ 的原函数。查表结果必须验证：对结果求导应还原被积函数；同时检查定义域，例如 $\sqrt{a^2-x^2}$ 要求 $\lvert x\rvert\le a$，$\ln$ 中表达式要为正。查表不是替代理解，而是把复杂积分归约到少数标准模型。
+@ 使用积分表的注意事项
+不同教材积分表记号可能略有不同，使用前看清变量和参数；含参积分要注意参数范围，如 $a>0$、$\lvert x\rvert<a$ 等；有时同一积分有多个等价形式，注意常数项。考试中若不允许查表，也应掌握常用公式的推导，至少能通过三角代换自己推出来。
+@ 学习积分表的方法
+不要死记全部条目，重点记结构：看到根式想三角代换，看到二次不可约式想配方和反正切，看到乘积想分部积分。把一张积分表当作“方法索引”，自己动手推导几个典型条目，比单纯背诵更有效。
+! 求 $\int\dfrac{dx}{\sqrt{4x-x^2}}$。
+先对根号内配方：
+= 4x-x^2=4-(x-2)^2
+令 $u=x-2$，则 $dx=du$，根式变为 $\sqrt{4-u^2}$。
+于是
+= \int\frac{du}{\sqrt{4-u^2}}=\arcsin\frac u2+C
+回代 $u=x-2$，得
+= \arcsin\frac{x-2}2+C
+其中定义域为 $0\le x\le4$，结果求导可还原原式。
+% 求 $\int\dfrac{dx}{x^2+4x+13}$。
+配方：
+= x^2+4x+13=(x+2)^2+9
+令 $u=x+2$，$a=3$，则
+= \int\frac{du}{u^2+9}=\frac13\arctan\frac u3+C
+回代得
+= \frac13\arctan\frac{x+2}3+C

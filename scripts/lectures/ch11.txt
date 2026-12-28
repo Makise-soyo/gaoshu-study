@@ -1,0 +1,102 @@
+# 11-1
+@ 第一类曲线积分的定义与参数公式
+对弧长的曲线积分 $\int_Lf(x,y)\,ds$ 表示沿曲线 $L$ 累积标量 $f$，弧长微元 $ds>0$。若曲线参数方程为 $x=x(t),y=y(t)$（$\alpha\le t\le\beta$），则
+= \int_Lf(x,y)\,ds=\int_\alpha^\beta f[x(t),y(t)]\sqrt{[x'(t)]^2+[y'(t)]^2}\,dt
+空间曲线加 $z=z(t)$，根号内再加 $[z'(t)]^2$。定积分要求下限 $\alpha<$ 上限 $\beta$，因为 $ds$ 是弧长、始终为正；与曲线方向无关。
+@ 直角坐标与极坐标下的弧长积分
+若曲线由 $y=y(x)$（$a\le x\le b$）给出，则 $ds=\sqrt{1+(y')^2}\,dx$；若由 $x=x(y)$ 给出，$ds=\sqrt{1+(x')^2}\,dy$；极坐标 $r=r(\theta)$ 下 $ds=\sqrt{r^2+(r')^2}\,d\theta$。计算时先写出 $ds$ 表达式，再把曲线上点的坐标代入被积函数，化为单变量定积分。曲线方程无论用哪种形式给出，积分结果应与参数选择无关。
+@ 几何与物理应用
+当 $f\equiv1$ 时，$\int_Lds$ 等于曲线弧长。若 $L$ 是平面细曲线，线密度为 $\rho(x,y)$，则质量 $m=\int_L\rho\,ds$，质心坐标
+= \bar x=\frac1m\int_Lx\rho\,ds,\qquad \bar y=\frac1m\int_Ly\rho\,ds
+转动惯量 $I_x=\int_Ly^2\rho\,ds$，$I_y=\int_Lx^2\rho\,ds$。对空间曲线类似，密度、质心、转动惯量都按弧长微元积分，注意哪个坐标对应距离平方。
+@ 计算与易错点
+第一步，写出曲线参数化；第二步，求速度模长 $\lvert\mathbf r'(t)\rvert$ 作为 $ds/dt$；第三步，确定参数范围，确保 $ds$ 为正；第四步，代入被积函数积分。常见错误：改变方向时把上下限颠倒或给 $ds$ 加负号；把第一类曲线积分与第二类混淆；在分段光滑曲线上忘记分段。若曲线由几段组成，要分段积分再相加。
+
+# 11-2
+@ 第二类曲线积分的定义与参数公式
+对坐标的曲线积分 $\int_LP(x,y)dx+Q(x,y)dy$ 沿有向曲线 $L$ 累积向量场 $(P,Q)$ 的切向分量。若 $L$ 由 $x=x(t),y=y(t)$ 给出，$t$ 从 $\alpha$ 到 $\beta$，则
+= \int_LP\,dx+Q\,dy=\int_\alpha^\beta\left[P(x(t),y(t))x'(t)+Q(x(t),y(t))y'(t)\right]dt
+空间情形为 $\int_LPdx+Qdy+Rdz$。这里积分下限 $\alpha$ 对应起点，上限 $\beta$ 对应终点，不要求 $\alpha<\beta$；改变方向时积分变号。
+@ 与第一类曲线积分的关系
+若 $L$ 的起点到终点的单位切向量为 $(\cos\alpha,\cos\beta)$，则 $\int_LPdx+Qdy=\int_L(P\cos\alpha+Q\cos\beta)ds$。第一类曲线积分与方向无关，第二类与方向有关：$\int_{L^-}Pdx+Qdy=-\int_LPdx+Qdy$。因此第二类曲线积分中不能用“$ds$ 恒正”的思路，方向是定义的一部分。
+@ 格林公式与路径无关的初步
+若 $P,Q$ 在单连通区域 $D$ 内具有连续一阶偏导，则 $\int_LPdx+Qdy$ 在 $D$ 内与路径无关的充要条件是 $\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$ 在 $D$ 内恒成立；此时存在势函数 $u(x,y)$ 使 $u_x=P$，$u_y=Q$，积分等于 $u(\text{终点})-u(\text{起点})$。求势函数可用偏积分：先由 $u_x=P$ 积分得 $u=\int Pdx+\varphi(y)$，再对 $y$ 求偏导与 $Q$ 比较求 $\varphi(y)$。
+@ 计算流程与常见错误
+计算直接参数化时：确定起点终点对应参数；分别写出 $dx=x'(t)dt$，$dy=y'(t)dt$；代入后统一对 $t$ 积分。若曲线分段，逐段计算后相加，注意每段的方向。若积分与路径无关，可选最简单的折线路径计算，或求势函数用端点相减。常见错误：把 $dy$ 的导数方向弄反；在闭合曲线上不检查方向；忘记验证单连通和偏导连续条件就用路径无关。
+
+# 11-3
+@ 格林公式的内容与条件
+设闭区域 $D$ 由分段光滑正向闭曲线 $L$ 围成（沿 $L$ 前进时区域在左侧），$P,Q$ 在 $D$ 上具有一阶连续偏导数，则
+= \oint_LP\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy
+条件缺一不可：$L$ 必须是闭曲线、取正向；$D$ 内有偏导不连续或奇点时不能直接用，需挖去小区域或补线。若 $D$ 内有多个洞，外边界逆时针、内边界顺时针。
+@ 直接计算与补线法
+遇到不封闭的曲线积分，可以补一条（或几条）简单辅助线使总曲线闭合，应用格林公式后减去辅助线上的积分。补线方向要与正向一致，通常选水平、竖直线段便于计算。若曲线围成区域内有奇点（如 $\frac{1}{x^2+y^2}$ 型在原点），要挖去小圆，外边界的积分与小圆上的积分一起处理，且需注意小圆方向为顺时针（作为内边界）。
+@ 用格林公式求面积
+取 $P=-y$，$Q=x$，则 $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=2$，得闭曲线所围面积
+= S=\frac12\oint_Lx\,dy-y\,dx
+也可取 $P=0,Q=x$ 得 $S=\oint_Lx\,dy$，取 $P=-y,Q=0$ 得 $S=-\oint_Ly\,dx$。求椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 面积：取参数 $x=a\cos t,y=b\sin t$，正向 $t$ 从 $0$ 到 $2\pi$，$S=\frac12\int_0^{2\pi}ab(\cos^2t+\sin^2t)dt=\pi ab$。
+@ 路径无关与保守场判定
+若 $D$ 是单连通区域且 $P,Q$ 在 $D$ 内连续可偏导，则以下等价：$\oint_LPdx+Qdy=0$ 对任意闭曲线 $L$ 成立；积分与路径无关；$Q_x=P_y$ 在 $D$ 内恒成立；存在势函数 $u$ 使 $du=Pdx+Qdy$。若区域不是单连通（如挖去原点的平面），$Q_x=P_y$ 只保证局部路径无关，绕洞的闭曲线积分可能不为零，要单独检查。
+
+# 11-4
+@ 第一类曲面积分的定义与投影法
+对面积的曲面积分 $\iint_\Sigma f(x,y,z)\,dS$ 表示沿曲面 $\Sigma$ 累积标量。若曲面由 $z=z(x,y)$ 给出，在 $xOy$ 面投影为 $D_{xy}$，则
+= \iint_\Sigma f(x,y,z)\,dS=\iint_{D_{xy}}f[x,y,z(x,y)]\sqrt{1+z_x^2+z_y^2}\,dxdy
+$dS=\sqrt{1+z_x^2+z_y^2}dxdy$ 是曲面面积元。与曲线积分类似，第一类曲面积分与曲面侧向无关，因为 $dS>0$。
+@ 参数曲面与显式曲面
+若曲面由参数方程 $x=x(u,v),y=y(u,v),z=z(u,v)$ 给出，则 $\mathbf r_u\times\mathbf r_v$ 的模长给出面积伸缩因子，$dS=\lvert\mathbf r_u\times\mathbf r_v\rvert dudv$，积分化为参数域上的二重积分。若曲面是 $x=x(y,z)$ 或 $y=y(x,z)$ 形式，可以相应投影到 $yOz$ 或 $zOx$ 面，选择使偏导简单、投影不重叠的投影方式；一张曲面要特别注意投影可能重叠，需要分片。
+@ 曲面面积与物理应用
+当 $f\equiv1$ 时，$\iint_\Sigma dS$ 等于曲面面积。若曲面是密度为 $\rho(x,y,z)$ 的薄壳，则质量 $m=\iint_\Sigma\rho\,dS$，质心坐标为 $\bar x=\frac1m\iint x\rho\,dS$ 等，转动惯量 $I_z=\iint(x^2+y^2)\rho\,dS$。计算时先把曲面的 $z(x,y)$ 及偏导写出，算出 $dS$ 因子，再把 $\rho$ 中的 $z$ 用 $z(x,y)$ 替换。
+@ 计算步骤与易错点
+第一步，明确曲面方程与投影区域，画图；第二步，求偏导并写 $dS$；第三步，把曲面上点的坐标全部用投影变量表示；第四步，化为二重积分计算。注意根号内的 $1+z_x^2+z_y^2$ 不要写成 $1+z_x+z_y$；若曲面是球面、圆柱面等，参数方程常常比显式投影简单；求曲面面积时要确认投影区域不重叠，如球面投影到平面要分上下半球。
+
+# 11-5
+@ 第二类曲面积分的定义与有向面积元
+对坐标的曲面积分（通量积分）$\iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy$ 表示向量场 $\mathbf F=(P,Q,R)$ 穿过有向曲面 $\Sigma$ 的总通量。若 $\Sigma$ 取定一侧，单位法向量 $\mathbf n=(\cos\alpha,\cos\beta,\cos\gamma)$，则
+= \iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy=\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,dS
+法向量取另一侧时，三个积分全部变号，所以有向曲面的侧向必须事先指定。
+@ 投影法计算与符号判断
+若曲面由 $z=z(x,y)$ 给出，取上侧（法向量朝上），则 $dxdy$ 投影为正，$dydz\approx-z_x\,dxdy$，$dzdx\approx-z_y\,dxdy$，故
+= \iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy=\iint_{D_{xy}}\left(-Pz_x-Qz_y+R\right)dxdy
+取上侧时投影到 $xOy$ 面积元为正；取下侧时整体加负号。口诀“一投影二代换三定向”：把 $z$ 换成 $z(x,y)$，$P,Q,R$ 在曲面上取值，$dydz,dzdx$ 用法向量分量与 $dxdy$ 的关系带符号转换。
+@ 与第一类曲面积分的关系
+若 $\mathbf n=(\cos\alpha,\cos\beta,\cos\gamma)$ 是有向曲面的单位法向量，则第二类曲面积分等于 $\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)dS$。若直接用显式曲面，法向量大小 $\sqrt{1+z_x^2+z_y^2}$ 与 $dS$ 中的因子约去，就得到投影公式。对球面等可用球面参数，法向量方向由参数化顺序决定，也可直接按外法向调整符号。
+@ 计算与常见错误
+第一步，画曲面并明确指定哪一侧；第二步，选择参数化或投影；第三步，代入并统一积分变量；第四步，检查符号。常见错误：不指定侧向就写积分；取上侧/下侧符号反了；把 $P,Q,R$ 中的 $z$ 保留而未换成曲面表达式；分片曲面方向不协调。对于闭合曲面，外侧为正；若题目给内侧，结果应与外侧差一个负号。
+
+# 11-6
+@ 高斯公式
+设空间闭区域 $\Omega$ 由分片光滑的闭曲面 $\Sigma$ 围成，$\Sigma$ 取外侧，$P,Q,R$ 在 $\Omega$ 上具有一阶连续偏导数，则
+= \iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy=\iiint_\Omega\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)dv
+它把曲面积分化为三重积分，类似格林公式从一维边界到二维区域的推广。若 $\Sigma$ 取内侧，等式右边添负号；若曲面不封闭，需补面使其闭合。
+@ 散度与通量的物理意义
+向量场 $\mathbf F=(P,Q,R)$ 的散度 $\operatorname{div}\mathbf F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}$，表示单位体积的净流出率。高斯公式说明闭曲面向外的总通量等于内部散度的体积分。若 $\operatorname{div}\mathbf F=0$，闭曲面上总通量为零，场称为无源场。求散度时逐项偏导相加，不要与旋度混淆。
+@ 补面法处理开放曲面
+若题目要求开放曲面 $\Sigma$ 的通量，但 $\Sigma$ 不封闭，可以补一块简单曲面 $\Sigma_0$（如平面圆盘、球冠）与 $\Sigma$ 拼成闭曲面，使方向协调（通常外法向）。然后
+= \iint_\Sigma+\iint_{\Sigma_0}=\iiint_\Omega\operatorname{div}\mathbf F\,dv
+从而 $\iint_\Sigma=\iiint_\Omega\operatorname{div}\mathbf F\,dv-\iint_{\Sigma_0}$。补面的选取要使 $\Sigma_0$ 上的积分容易算，且 $\Omega$ 内 $\mathbf F$ 有连续偏导；若原点等奇点在内部，要挖去小球再取极限。
+@ 球面通量的典型计算
+求 $\mathbf F=(x,y,z)$ 穿过半径 $R$ 的球面外侧的通量：$\operatorname{div}\mathbf F=3$，球体积 $\frac43\pi R^3$，所以通量 $=3\cdot\frac43\pi R^3=4\pi R^3$，也等于场在球面上法向分量 $R$ 乘面积 $4\pi R^2$。若场是 $\mathbf F=\frac{\mathbf r}{r^3}$ 且原点在内部，散度为 $0$，但奇点存在不能直接用高斯公式，需挖去小球，结果等于 $4\pi$，说明奇点贡献不能忽略。
+
+# 11-7
+@ 斯托克斯公式
+设 $\Gamma$ 是分段光滑有向闭曲线，$\Sigma$ 是以 $\Gamma$ 为边界的分片光滑有向曲面，$\Gamma$ 的方向与 $\Sigma$ 的法向量满足右手法则，$P,Q,R$ 在包含 $\Sigma$ 的区域上有一阶连续偏导，则
+= \begin{gathered}\oint_\Gamma P\,dx+Q\,dy+R\,dz=\iint_\Sigma\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\right)dydz\\+\iint_\Sigma\left(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\right)dzdx+\iint_\Sigma\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy\end{gathered}
+它是格林公式在空间中的推广，把空间闭曲线的环流化为曲面上旋度的通量。
+@ 旋度与环流
+向量场 $\mathbf F=(P,Q,R)$ 的旋度为
+= \operatorname{curl}\mathbf F=\nabla\times\mathbf F=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\\frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\P&Q&R\end{vmatrix}
+其方向表示局部旋转的转轴（右手螺旋），大小表示旋转强度。斯托克斯公式的向量形式为 $\oint_\Gamma\mathbf F\cdot d\mathbf r=\iint_\Sigma(\nabla\times\mathbf F)\cdot\mathbf n\,dS$。若旋度为零，称场为无旋场，沿闭曲线环流为零。
+@ 边界方向与曲面法向的匹配
+右手法则：右手四指沿 $\Gamma$ 的方向弯曲，拇指所指方向为曲面 $\Sigma$ 的正法向。例如取 $xOy$ 平面上方为法向（朝上），边界曲线的正向是逆时针；若取朝下的法向，边界正向变为顺时针，积分反号。选择曲面时，同一曲线边界可以张成不同的面，通常选平面或简单曲面使旋度点积、投影计算最容易，不能随意改变方向。
+@ 计算步骤与常见错误
+用斯托克斯公式计算空间闭曲线积分：第一步，求旋度 $\nabla\times\mathbf F$；第二步，选以 $\Gamma$ 为边界的简单曲面并确定法向；第三步，把旋度代入 $\iint_\Sigma$，用投影法或参数法计算；第四步，检查方向。也可反过来用曲面积分求环流。常见错误：行列式展开符号错；法向与边界方向不匹配；直接对空间曲线参数化计算时漏掉方向或忘记闭合条件。
+
+@ 向量场的三度与基本关系
+数量场 $u$ 的梯度 $\operatorname{grad}u=\nabla u$ 是向量场；向量场 $\mathbf F=(P,Q,R)$ 的散度 $\operatorname{div}\mathbf F=\nabla\cdot\mathbf F$ 是数量场；旋度 $\operatorname{curl}\mathbf F=\nabla\times\mathbf F$ 是向量场。恒等式：$\operatorname{curl}(\operatorname{grad}u)=\mathbf0$（梯度场无旋）；$\operatorname{div}(\operatorname{curl}\mathbf F)=0$（旋度场无源）。计算时先看清是求梯度、散度还是旋度，三者公式不同。
+@ 保守场与势函数
+在单连通区域内，若 $\operatorname{curl}\mathbf F=\mathbf0$，则 $\mathbf F$ 为保守场，存在势函数 $u$ 使 $\nabla u=\mathbf F$，且 $\int_\Gamma\mathbf F\cdot d\mathbf r=u(B)-u(A)$ 与路径无关。求势函数：由 $u_x=P$ 积分得 $u$，再对 $y,z$ 求偏导与 $Q,R$ 比较，逐步确定只含剩余变量的函数。只要偏导连续且区域单连通，三个条件 $P_y=Q_x$、$Q_z=R_y$、$P_z=R_x$ 同时成立即可。
+@ 通量与环流的综合比较
+高斯公式：封闭曲面的通量 $=$ 体积上的散度积分；斯托克斯公式：闭曲线的环流 $=$ 曲面上旋度的通量；格林公式是平面上的特殊情况。记忆时抓住“边界积分 $=$ 内部微分积分”的统一思想：一维边界对二维区域、二维边界对三维区域。做题先看积分是沿曲线还是沿曲面、是否闭合、场给的是坐标形式还是向量形式，再选择定理或直接参数化。
+@ 公式选择与验证
+直接计算适合参数简单、路径短的曲线或曲面；格林、高斯、斯托克斯公式适合闭合边界或可通过补面化为闭合的情形。使用前核对：被积函数的偏导在区域内是否连续、有无奇点；曲线或曲面的方向；补面的方向与符号。计算后可利用对称性、量纲和特殊值检验。例如均匀场 $\mathbf F=(0,0,c)$ 穿过水平闭曲面总通量应为零，因散度为零，可用作自检。

@@ -1,0 +1,67 @@
+# 10-1
+@ 二重积分的定义与几何意义
+把平面有界闭区域 $D$ 分成 $n$ 个小闭区域 $\Delta\sigma_i$，在每个小区域取点 $(\xi_i,\eta_i)$，作和 $\sum f(\xi_i,\eta_i)\Delta\sigma_i$，当小区域直径最大值趋于零时极限存在，则称为二重积分 $\iint_Df(x,y)d\sigma$，也记作 $\iint_Df(x,y)dxdy$。当 $f\ge0$ 时，它是曲顶柱体的体积；当 $f=1$ 时，积分等于区域面积 $S_D$。
+@ 二重积分的基本性质
+线性：$\iint_D(\alpha f+\beta g)=\alpha\iint f+\beta\iint g$；区域可加性：若 $D$ 分成不重叠的 $D_1,D_2$，则积分等于两部分之和；保号性：若 $f\le g$，则 $\iint f\le\iint g$；估值定理：设 $m\le f\le M$，$S$ 为 $D$ 的面积，则 $mS\le\iint_Df\le MS$；中值定理：$f$ 连续，存在 $(\xi,\eta)\in D$ 使 $\iint_Df\,d\sigma=f(\xi,\eta)S$。
+@ 对称性简化二重积分
+若区域 $D$ 关于 $y$ 轴对称，且 $f(-x,y)=-f(x,y)$（关于 $x$ 为奇函数），则积分为零；若 $f(-x,y)=f(x,y)$，则积分等于 $2\iint_{D_{右}}f$。关于 $x$ 轴对称同理。若 $D$ 关于直线 $y=x$ 对称，把 $x,y$ 互换后积分值不变，即 $\iint_Df(x,y)d\sigma=\iint_Df(y,x)d\sigma$。注意使用对称性前要先确认区域的对称性。
+@ 比较大小与估值的方法
+比较两个积分，先作差化为一个积分，判断被积函数在区域上的符号；若符号不变，则积分大小关系确定。估计积分值：求被积函数在区域上的最大最小值，可用导数或不等式放缩（如 $x^2+y^2$ 在单位圆上最大为 $1$，最小为 $0$），再乘以区域面积。若被积函数非负，可从几何意义估算体积范围，检查计算结果的合理性。
+
+# 10-2
+@ X 型与 Y 型区域
+若 $D$ 可表示为 $a\le x\le b$，$\varphi_1(x)\le y\le\varphi_2(x)$，称为 X 型区域，则
+= \iint_Df(x,y)\,dxdy=\int_a^bdx\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy
+若 $D$ 可表示为 $c\le y\le d$，$\psi_1(y)\le x\le\psi_2(y)$，称为 Y 型区域，则先对 $x$ 积分再对 $y$ 积分。画图并确定“先积哪个变量”的上下限是计算二重积分的核心；区域若同时是两种类型，选被积函数积分更容易的次序。
+@ 交换积分次序
+交换积分次序的关键是重新画区域：把原来“先 $y$ 后 $x$”的区域改写成“先 $x$ 后 $y$”。例如 $\int_0^1dx\int_0^xf(x,y)dy$ 表示 $0\le y\le x\le1$，交换后为 $\int_0^1dy\int_y^1f(x,y)dx$。若区域边界由多条曲线组成，要分段写。遇到原积分无法求出原函数的情况（如 $\int\frac{\sin y}y dy$），交换次序常能化简。
+@ 极坐标下的二重积分
+令 $x=r\cos\theta$，$y=r\sin\theta$，面积元 $dxdy=r\,dr\,d\theta$，所以
+= \iint_Df(x,y)\,dxdy=\iint_{D'}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta
+极坐标适合圆形、扇形、环形区域，以及被积函数含 $x^2+y^2$ 的情形。确定 $r,\theta$ 范围：从原点引射线，看射线与区域相交的起止 $r$；再看 $\theta$ 的最小最大值。圆心不在原点的圆先平移再配方。
+@ 一般变量替换与雅可比行列式
+若作变换 $u=\varphi(x,y)$，$v=\psi(x,y)$（一般用 $x=x(u,v),y=y(u,v)$），则 $dxdy=\lvert J\rvert\,dudv$，其中雅可比行列式
+= J=\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}x_u&x_v\\y_u&y_v\end{vmatrix}
+例如 $x=ar\cos\theta,y=br\sin\theta$ 时 $J=abr$。使用变换时要同时改写区域边界和积分限，并验证变换是一一对应或在区域内几乎处处一一对应；变量替换后别忘了乘雅可比的绝对值。
+
+# 10-3
+@ 三重积分在直角坐标下的计算
+三重积分 $\iiint_\Omega f(x,y,z)dv$ 的直角坐标计算有两种方式。投影法（先一后二）：把 $\Omega$ 投影到 $xOy$ 面得区域 $D$，上下曲面为 $z_1(x,y)\le z\le z_2(x,y)$，则
+= \iiint_\Omega f\,dv=\iint_D\left[\int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\,dz\right]dxdy
+截面法（先二后一）：若 $z\in[c,d]$，截面 $D_z$，则 $\int_c^ddz\iint_{D_z}f\,dxdy$。选哪种看几何形状：投影清楚用先一后二，截面规则用先二后一。
+@ 柱面坐标
+令 $x=r\cos\theta$，$y=r\sin\theta$，$z=z$，其中 $r\ge0$，$0\le\theta<2\pi$。体积元 $dv=r\,dr\,d\theta\,dz$。适用于区域关于 $z$ 轴旋转对称、或被积函数含 $x^2+y^2$、$z$ 的情形。确定积分限：$z$ 的上下由曲面给出，$r,\theta$ 由在 $xOy$ 面上的投影区域确定；若区域是圆柱体，$r$ 从 $0$ 到 $R$，$\theta$ 从 $0$ 到 $2\pi$。
+@ 球面坐标
+令 $x=r\sin\varphi\cos\theta$，$y=r\sin\varphi\sin\theta$，$z=r\cos\varphi$，其中 $r\ge0$，$0\le\varphi\le\pi$，$0\le\theta<2\pi$。体积元 $dv=r^2\sin\varphi\,dr\,d\varphi\,d\theta$。适用于球形区域、锥面或含 $x^2+y^2+z^2$ 的被积函数。确定积分限时：$r$ 从原点到边界；$\varphi$ 是向径与 $z$ 轴正向夹角，球内为 $0$ 到 $\pi$；锥面 $\varphi=\text{常数}$ 给出角度上界。
+@ 坐标系选择与对称性
+选坐标系的原则：看区域对称性和被积函数结构。关于 $z$ 轴旋转且边界含 $x^2+y^2$ 用柱面坐标；球形、锥形边界或 $x^2+y^2+z^2$ 用球面坐标；长方体、平面体用直角坐标。若积分区域和被积函数关于某坐标面对称，可以先化成一半或两倍，或判断奇函数积分是否为零。设定积分限时先画空间草图或投影图，检查 $r,\theta,\varphi$ 的范围是否覆盖整个区域且不重复。
+
+# 10-4
+@ 曲面面积
+设曲面由 $z=z(x,y)$ 给出，在 $xOy$ 面上的投影区域为 $D$，且偏导数连续，则曲面面积为
+= A=\iint_D\sqrt{1+z_x^2+z_y^2}\,dxdy
+其中 $\sqrt{1+z_x^2+z_y^2}d\sigma$ 是曲面面积元素。若曲面由参数方程 $x=x(u,v),y=y(u,v),z=z(u,v)$ 给出，则 $dS=\lvert\mathbf r_u\times\mathbf r_v\rvert dudv$。求曲面面积先选投影面（投影到使式子最简单的坐标面），再确定投影区域和积分。
+@ 质量、质心与形心
+若平面区域 $D$ 的面密度为 $\rho(x,y)$，则质量 $m=\iint_D\rho\,d\sigma$，质心坐标
+= \bar x=\frac1m\iint_Dx\rho\,d\sigma,\qquad \bar y=\frac1m\iint_Dy\rho\,d\sigma
+空间物体 $\Omega$ 的体密度为 $\rho(x,y,z)$ 时类似，质量 $m=\iiint_\Omega\rho\,dv$，质心坐标各分量为 $\frac1m\iiint x\rho\,dv$ 等。当密度为常数时，质心就是几何形心；遇到规则对称图形，质心必在对称轴上，可先判断再用公式验证。
+@ 转动惯量
+物体对某轴的转动惯量 $I=\int r^2dm$，其中 $r$ 是质量微元到该轴的垂直距离。平面薄片对 $x$ 轴、$y$ 轴、原点的转动惯量分别为
+= I_x=\iint_Dy^2\rho\,d\sigma,\quad I_y=\iint_Dx^2\rho\,d\sigma,\quad I_O=\iint_D(x^2+y^2)\rho\,d\sigma
+空间物体对坐标轴的转动惯量，例如对 $z$ 轴为 $I_z=\iiint_\Omega(x^2+y^2)\rho\,dv$。注意到 $x$ 轴的距离平方是 $y^2+z^2$，不要漏掉一个坐标。
+@ 应用题的建模步骤
+第一步，画区域或物体图，选坐标并判断对称性；第二步，根据所求量写微元：面积用 $dS$，质量用 $dm=\rho\,dv$，质心用 $x\rho\,dv$ 等；第三步，把积分化为合适坐标系下的累次积分；第四步，计算并用对称性、量纲、正负号检查。若题目说“均匀”，则密度为常数，可直接提出积分号。求引力时按万有引力定律分解分量，微元间距离的平方常带来较复杂的积分，基础题一般只要求列式。
+
+# 10-5
+@ 含参变量积分的定义与性质
+形如 $I(u)=\int_a^b f(x,u)\,dx$ 的积分称为含参变量积分，其中 $x$ 是积分变量，$u$ 是参数。若 $f(x,u)$ 在矩形 $[a,b]\times[\alpha,\beta]$ 上连续，则 $I(u)$ 在 $[\alpha,\beta]$ 上连续，并且可以交换积分次序、在积分号下对参数积分。连续性保证极限与积分号可以交换：$\lim_{u\to u_0}\int_a^bf(x,u)dx=\int_a^bf(x,u_0)dx$。
+@ 积分号下求导（莱布尼茨公式）
+若 $f(x,u)$ 与 $f_u(x,u)$ 在矩形区域上连续，则
+= \frac{d}{du}\int_a^bf(x,u)\,dx=\int_a^b\frac{\partial f}{\partial u}(x,u)\,dx
+若积分上下限也依赖 $u$，即 $I(u)=\int_{\alpha(u)}^{\beta(u)}f(x,u)dx$，则
+= I'(u)=\int_{\alpha(u)}^{\beta(u)}f_u(x,u)\,dx+f[\beta(u),u]\beta'(u)-f[\alpha(u),u]\alpha'(u)
+使用前要验证被积函数及偏导的连续性，以及端点可导。
+@ 用含参积分求定积分
+一些难求的定积分可引入参数，求导后化为易积分，再对参数积分恢复。例如 $I(a)=\int_0^1\frac{x^a-1}{\ln x}dx$（$a>0$），则 $I'(a)=\int_0^1x^a dx=\frac1{a+1}$，又 $I(0)=0$，所以 $I(a)=\ln(1+a)$。取 $a=1$ 得 $\int_0^1\frac{x-1}{\ln x}dx=\ln2$。这类题的关键是把参数放在合适位置，使求导后消去分母或化简，并注意参数范围。
+@ 反常含参积分与注意事项
+当积分区间无限或被积函数无界时，积分号下求导需要额外的一致收敛条件，不能直接使用闭矩形上的结论；基础题若涉及，应先验证或按题目提示处理。交换积分次序时，要写出参数和积分变量的联合区域，再用 Fubini 定理改写。计算含参极限时，若不能直接交换极限与积分，需要先做一致估计或用控制收敛。最后检查所得函数在参数端点处的连续性，必要时取极限。

@@ -9,6 +9,43 @@ chapters=[dict(id=i+1,title=n,description=desc[i],icon=icons[i],volume='上册' 
 lessons=[]
 
 
+def read_lecture_notes(directory):
+    notes = {}
+    for path in sorted(directory.glob('ch*.txt')):
+        current = None
+        blocks = None
+        for line_number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            if not line.strip():
+                continue
+            if line.startswith('# '):
+                lesson_id = line[2:].strip()
+                assert lesson_id not in notes, (path.name, line_number, lesson_id)
+                current = {'units': [], 'steps': [], 'solution': []}
+                notes[lesson_id] = current
+                blocks = None
+                continue
+            assert current is not None, (path.name, line_number, line)
+            if line.startswith('? '):
+                current['goal'] = line[2:].strip()
+            elif line.startswith('@ '):
+                unit = {'title': line[2:].strip(), 'blocks': []}
+                current['units'].append(unit)
+                blocks = unit['blocks']
+            elif line.startswith('! '):
+                current['example'] = line[2:].strip()
+                blocks = current['steps']
+            elif line.startswith('% '):
+                current['transfer'] = line[2:].strip()
+                blocks = current['solution']
+            else:
+                assert blocks is not None, (path.name, line_number, line)
+                blocks.append({'formula': line[2:].strip()} if line.startswith('= ') else {'text': line.strip()})
+    for lesson_id, note in notes.items():
+        assert note['units'], lesson_id
+        assert all(unit['title'] and unit['blocks'] for unit in note['units']), lesson_id
+    return notes
+
+
 def read_teaching_notes(path):
     notes = {}
     for line_number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
@@ -145,6 +182,19 @@ for line in (root/'scripts/course.txt').read_text().splitlines():
  lessons.append(lesson); chapter['lessons'].append(lid)
 assert [len(c['lessons']) for c in chapters]==[10,5,8,5,5,3,10,6,10,5,7,8]
 assert not teaching, tuple(teaching)
+lectures = read_lecture_notes(root/'scripts/lectures')
+assert set(lectures) == {l['id'] for l in lessons}, (set(lectures) ^ {l['id'] for l in lessons})
+for l in lessons:
+    lecture = lectures[l['id']]
+    if l.get('teaching'):
+        l['teaching']['units'].extend(lecture['units'])
+    else:
+        for key in ('goal', 'example', 'transfer'):
+            assert lecture.get(key), (l['id'], key)
+        assert len(lecture['units']) >= 5, (l['id'], 'lecture units')
+        assert sum('text' in step for step in lecture['steps']) >= 2, (l['id'], 'steps')
+        assert 'text' in lecture['solution'][0] and len(lecture['solution']) >= 2, (l['id'], 'solution')
+        l['teaching'] = lecture
 
 knowledge = read_knowledge(root/'scripts/knowledge')
 assert set(knowledge) == {l['id'] for l in lessons}, (set(knowledge) ^ {l['id'] for l in lessons})
@@ -188,4 +238,5 @@ mapped=sum(1 for l in lessons if l.get('videos'))
 point_count=sum(len(l['points']) for l in lessons)
 formula_count=sum(len(l['mustFormulas']) for l in lessons)
 textbook_count=sum(len(l['textbookExamples']) for l in lessons)
-print(f'Built {len(chapters)} chapters, {len(lessons)} lessons, {len(lessons)*2} exercises, {point_count} knowledge points, {formula_count} must-know formulas, {textbook_count} textbook examples, {mapped} lessons with videos, {len(used)} videos ({len(extras)} extras)')
+lecture_chars=sum(len((b.get('text') or b.get('formula') or '')) for l in lessons for u in l['teaching']['units'] for b in u['blocks']) + sum(len(step.get('text') or step.get('formula') or '') for l in lessons for step in l['teaching']['steps'] + l['teaching']['solution'])
+print(f'Built {len(chapters)} chapters, {len(lessons)} lessons, {len(lessons)*2} exercises, {point_count} knowledge points, {formula_count} must-know formulas, {textbook_count} textbook examples, {lecture_chars} lecture chars, {mapped} lessons with videos, {len(used)} videos ({len(extras)} extras)')
