@@ -2,8 +2,10 @@
 
 依照同济《高等数学》**第八版上、下册**目录组织的个人数学学习网页：12 章、82 节。
 
-> 本仓库由 `izumifushimi/Calculus-Study`（知微 · 高等数学）移植而来，仅作个人学习使用，当前为私有仓库。
-> 课程正文、题目与代码版权归原作者所有；如将来改为公开仓库，请先联系原作者取得许可，或替换为自编内容与实现。
+> 在线访问：**https://makise-soyo.github.io/gaoshu-study/**
+
+> 本仓库由 `izumifushimi/Calculus-Study`（知微 · 高等数学）移植而来，仅作个人学习使用。
+> 课程正文、题目与代码版权归原作者所有；如需再分发或商用，请先联系原作者取得许可，或替换为自编内容与实现。
 
 ## 功能
 
@@ -47,7 +49,7 @@ scripts/
   build-data.py          生成 dist/data.js
   check.cjs              全课程、视频与交互自检
   browser-check.cjs      桌面 / 手机布局与操作流程检查（自动寻找本机 Chrome / Edge）
-.github/workflows/       推送到 main 后自动校验并部署 GitHub Pages（需仓库已开启 Pages）
+.github/workflows/       推送到 main 后自动校验并部署 GitHub Pages
 ```
 
 ## 修改内容后
@@ -68,11 +70,10 @@ npm run check
 - `npm run check`：jsdom 下跑完全部 82 节、164 道题、公式渲染、错题本/收藏/进度、搜索、四个实验，以及 60 个视频映射、章节折叠、直达链接与本地封面完整性。
 - `npm run check:browser`：用真实浏览器（Edge / Chrome）走一遍桌面与 390px 手机布局、答题、刷新持久化、搜索跳转、黎曼和交互和手机端导航。
 
-## 上线
+## 在线访问
 
-- 当前为私有仓库，GitHub Pages 对私有仓库需要付费计划，所以暂不发布。
-- 将来改为公开后：在仓库 Settings → Pages 把 Source 设为 **GitHub Actions**，再推送一次 `main`，工作流会自动校验并部署到
-  `https://makise-soyo.github.io/gaoshu-study/`。
+- 网站已通过 GitHub Pages 发布：https://makise-soyo.github.io/gaoshu-study/
+- 推送到 `main` 后，GitHub Actions 会自动校验并部署；仓库 Settings → Pages 的 Source 为 **GitHub Actions**。
 
 ## 来源
 
