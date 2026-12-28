@@ -1,0 +1,46 @@
+# 5-1
+P | 定积分的定义 | 将区间 $[a,b]$ 任意分成 $n$ 个小区间，取点作黎曼和 $\sum f(\xi_i)\Delta x_i$，令最大区间长度趋于零，若极限存在且与分法、取点无关，则称该极限为 $f(x)$ 在 $[a,b]$ 上的定积分。
+P | 可积的条件与几何意义 | 闭区间上连续的函数一定可积；有界且只有有限个间断点的函数也可积。当 $f(x)\ge0$ 时，定积分表示曲边梯形的面积；当 $f(x)$ 有正有负时，表示面积的代数和。
+P | 定积分的基本性质 | 线性性质、对区间的可加性、比较性质、估值性质、积分中值定理；其中 $\int_a^b 1\,dx=b-a$，$\int_a^a f(x)\,dx=0$，交换上下限要变号。
+P | 积分中值定理 | 若 $f(x)$ 在 $[a,b]$ 上连续，则至少存在一点 $\xi\in[a,b]$，使 $\int_a^b f(x)\,dx=f(\xi)(b-a)$，几何上表示存在一点使曲边梯形面积等于同底矩形面积。
+F | 定积分定义 | \int_a^b f(x)\,dx=\lim_{\lambda\to0}\sum_{i=1}^{n}f(\xi_i)\Delta x_i | 要求极限存在且与分割及取点无关
+F | 线性与可加性 | \int_a^b[\alpha f+\beta g]dx=\alpha\int_a^b f\,dx+\beta\int_a^b g\,dx,\qquad \int_a^b f\,dx=\int_a^c f\,dx+\int_c^b f\,dx | 对任意 $a,b,c$ 成立
+F | 比较与估值性质 | f(x)\le g(x)\Rightarrow\int_a^b f\,dx\le\int_a^b g\,dx;\qquad m(b-a)\le\int_a^b f\,dx\le M(b-a) | $m,M$ 为 $f$ 在 $[a,b]$ 上的最小、最大值
+F | 积分中值定理 | \int_a^b f(x)\,dx=f(\xi)(b-a),\quad \xi\in[a,b] | 要求 $f(x)$ 在 $[a,b]$ 上连续
+# 5-2
+P | 变上限积分函数 | 设 $f(x)$ 在 $[a,b]$ 上连续，则 $\Phi(x)=\int_a^x f(t)\,dt$ 在 $[a,b]$ 上可导，且 $\Phi'(x)=f(x)$；这说明连续函数一定有原函数，且变上限积分是它的一个原函数。
+P | 变限积分的求导 | 对复合变限积分 $\frac{d}{dx}\int_{\varphi(x)}^{\psi(x)}f(t)\,dt=f[\psi(x)]\psi'(x)-f[\varphi(x)]\varphi'(x)$；若被积函数含参变量 $x$，需先变形把 $x$ 移到积分号外或换元。
+P | 牛顿-莱布尼茨公式 | 若 $f(x)$ 在 $[a,b]$ 上连续，$F(x)$ 是 $f(x)$ 的一个原函数，则 $\int_a^b f(x)\,dx=F(b)-F(a)$；它把定积分计算转化为求原函数并代端点。
+P | 使用要点 | 应用定理时需验证 $f(x)$ 在积分区间上连续（或满足条件）；遇到分段函数、绝对值、符号函数等，要根据分段点拆分积分区间后再使用公式。
+F | 变上限积分求导 | \frac{d}{dx}\int_a^x f(t)\,dt=f(x)\quad(f\text{ 连续}) | 上限为 $x$，下限为常数
+F | 复合变限积分求导 | \frac{d}{dx}\int_{\varphi(x)}^{\psi(x)}f(t)\,dt=f[\psi(x)]\psi'(x)-f[\varphi(x)]\varphi'(x) | 上限导乘上限代入减下限导乘下限代入
+F | 牛顿-莱布尼茨公式 | \int_a^b f(x)\,dx=F(b)-F(a)=\left.F(x)\right\rvert_a^b,\quad F'(x)=f(x) | 要求 $f$ 在 $[a,b]$ 上连续
+F | 原函数存在定理 | f\in C[a,b]\Rightarrow\Phi(x)=\int_a^x f(t)\,dt\text{ 是 }f\text{ 的一个原函数} | 连续函数必可积且有原函数
+# 5-3
+P | 定积分的换元法 | 设 $f(x)$ 在 $[a,b]$ 上连续，$x=\varphi(t)$ 在 $[\alpha,\beta]$ 上单调且连续可导，$\varphi(\alpha)=a$、$\varphi(\beta)=b$，则 $\int_a^b f(x)\,dx=\int_\alpha^\beta f[\varphi(t)]\varphi'(t)\,dt$；换元必须同时换积分限。
+P | 定积分的分部积分法 | 由乘积求导公式积分得 $\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du$；选择 $u,dv$ 的原则与不定积分类似，但代入上下限时要注意方向。
+P | 对称性与奇偶性公式 | 在对称区间 $[-a,a]$ 上，奇函数积分为 $0$，偶函数积分为 $2\int_0^a f(x)\,dx$；利用对称性可以大幅简化计算。
+P | 周期性与常用积分公式 | 周期函数在一个周期上的积分与起点无关；常用公式还有 $\int_0^{\pi}x f(\sin x)\,dx=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\,dx$ 以及华里士（Wallis）公式，需熟记条件。
+F | 定积分换元公式 | \int_a^b f(x)\,dx=\int_\alpha^\beta f[\varphi(t)]\varphi'(t)\,dt,\quad x=\varphi(t) | 换元同时换限：$\varphi(\alpha)=a,\ \varphi(\beta)=b$
+F | 定积分分部积分 | \int_a^b u\,dv=\left[uv\right]_a^b-\int_a^b v\,du | 也可写为 $\int_a^b uv'\,dx=[uv]_a^b-\int_a^b u'v\,dx$
+F | 对称区间积分 | \int_{-a}^{a}f(x)\,dx=\begin{cases}0,&f\text{ 为奇函数}\\2\int_0^a f(x)\,dx,&f\text{ 为偶函数}\end{cases} | 先检查区间是否关于原点对称
+F | 华里士公式 | \int_0^{\frac{\pi}{2}}\sin^n x\,dx=\int_0^{\frac{\pi}{2}}\cos^n x\,dx=\begin{cases}\frac{n-1}{n}\cdot\frac{n-3}{n-2}\cdots\frac12\cdot\frac{\pi}{2},&n\text{ 为正偶数}\\[2mm]\frac{n-1}{n}\cdot\frac{n-3}{n-2}\cdots\frac23,&n\text{ 为大于1的奇数}\end{cases} | $n$ 为正整数
+F | 常用对称积分 | \int_0^{\pi}x f(\sin x)\,dx=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\,dx | 要求 $f$ 在相应区间连续
+# 5-4
+P | 无穷限反常积分 | 定义 $\int_a^{+\infty}f(x)\,dx=\lim_{t\to+\infty}\int_a^t f(x)\,dx$，若极限存在则收敛，否则发散；$\int_{-\infty}^b$ 与 $\int_{-\infty}^{+\infty}$ 类似，其中 $\int_{-\infty}^{+\infty}$ 要求两段分别收敛。
+P | 无界函数的反常积分（瑕积分） | 若 $f(x)$ 在 $x=a$ 附近无界，则定义 $\int_a^b f(x)\,dx=\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^b f(x)\,dx$；若瑕点在区间内部，需要拆成两段分别判定，且都收敛才称收敛。
+P | 常用 $p$-积分结论 | 无穷限积分 $\int_1^{+\infty}\frac{dx}{x^p}$ 当 $p>1$ 时收敛，$p\le1$ 时发散；瑕积分 $\int_0^1\frac{dx}{x^p}$ 当 $p<1$ 时收敛，$p\ge1$ 时发散。
+P | 计算与审敛注意事项 | 计算反常积分可先求原函数再取极限；换元时注意极限对应关系；判断敛散性时先用等价无穷小或比较对象找出“瑕点阶数”或“无穷远阶数”。
+F | 无穷限积分定义 | \int_a^{+\infty}f(x)\,dx=\lim_{t\to+\infty}\int_a^t f(x)\,dx | 极限存在则收敛
+F | 瑕积分定义 | \int_a^b f(x)\,dx=\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^b f(x)\,dx | $x=a$ 为瑕点；瑕点在内部需拆段
+F | 无穷限 $p$-积分 | \int_1^{+\infty}\frac{dx}{x^p}\ \text{收敛}\iff p>1 | $p\le1$ 时发散
+F | 瑕点 $p$-积分 | \int_0^1\frac{dx}{x^p}\ \text{收敛}\iff p<1 | $p\ge1$ 时发散
+# 5-5
+P | 正项反常积分的比较审敛法 | 设 $f(x)\ge0$，$g(x)\ge0$，若 $f(x)\le g(x)$，则 $\int g$ 收敛可推出 $\int f$ 收敛；$\int f$ 发散可推出 $\int g$ 发散。实际比较时常选 $\frac{1}{x^p}$ 或 $\frac{1}{(x-a)^p}$ 作标准。
+P | 极限审敛法 | 若 $\lim_{x\to+\infty}x^p f(x)=c$（$0\le c<+\infty$），则当 $p>1$ 且 $0\le c<+\infty$ 时收敛；当 $p\le1$ 且 $0<c\le+\infty$ 时发散；瑕积分类似，以 $(x-a)^p f(x)$ 的极限判断。
+P | 绝对收敛 | 若 $\int_a^{+\infty}\lvert f(x)\rvert\,dx$ 收敛，则 $\int_a^{+\infty}f(x)\,dx$ 也收敛，这时称原积分绝对收敛；绝对收敛必收敛，但收敛不一定绝对收敛。
+P | Γ 函数 | $\Gamma(s)=\int_0^{+\infty}x^{s-1}e^{-x}\,dx$（$s>0$）是重要特殊函数，满足递推公式 $\Gamma(s+1)=s\Gamma(s)$、$\Gamma(1)=1$，从而对正整数 $n$ 有 $\Gamma(n+1)=n!$，且 $\Gamma\left(\frac12\right)=\sqrt{\pi}$。
+F | 比较审敛法 | 0\le f(x)\le g(x):\quad \int g\text{ 收敛}\Rightarrow\int f\text{ 收敛};\quad \int f\text{ 发散}\Rightarrow\int g\text{ 发散} | 无穷限与瑕积分均适用
+F | 极限审敛法 | \lim_{x\to+\infty}x^p f(x)=c\in[0,+\infty)\ (p>1)\Rightarrow\int_a^{+\infty}f(x)\,dx\text{ 收敛} | 瑕积分把 $x\to+\infty$ 换成 $x\to a^+$
+F | 绝对收敛 | \int_a^{+\infty}\lvert f(x)\rvert\,dx\text{ 收敛}\Rightarrow\int_a^{+\infty}f(x)\,dx\text{ 收敛} | 反之不一定成立
+F | Γ 函数定义与性质 | \Gamma(s)=\int_0^{+\infty}x^{s-1}e^{-x}\,dx\ (s>0),\qquad \Gamma(s+1)=s\Gamma(s) | $\Gamma(n+1)=n!,\ \Gamma\left(\frac12\right)=\sqrt{\pi}$

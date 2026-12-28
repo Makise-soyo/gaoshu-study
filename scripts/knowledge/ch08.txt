@@ -1,0 +1,60 @@
+# 8-1
+P | 空间直角坐标系与向量 | 空间向量由大小和方向决定；向量的坐标表示为终点坐标减起点坐标；向量共线（平行）的充要条件是对应坐标成比例（分母为零时看相应分量为零）。
+P | 向量的模与方向余弦 | 向量 $\mathbf a=(x,y,z)$ 的模为 $\lvert\mathbf a\rvert=\sqrt{x^2+y^2+z^2}$；方向余弦为 $\cos\alpha=\frac{x}{\lvert\mathbf a\rvert}$ 等，且满足 $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$，单位向量为 $\frac{\mathbf a}{\lvert\mathbf a\rvert}$。
+P | 向量的线性运算 | 向量加法满足三角形法则和平行四边形法则；数乘向量改变长度和方向，满足结合律、分配律；两个非零向量共线的充要条件是一个是另一个的数乘。
+P | 空间两点距离与中点 | 两点 $A(x_1,y_1,z_1)$、$B(x_2,y_2,z_2)$ 间的距离为 $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$；中点坐标为对应坐标的平均值；向量 $\overrightarrow{AB}=(x_2-x_1,y_2-y_1,z_2-z_1)$。
+F | 向量的模 | \lvert\mathbf a\rvert=\sqrt{x^2+y^2+z^2} | $\mathbf a=(x,y,z)$
+F | 方向余弦 | \cos\alpha=\frac{x}{\lvert\mathbf a\rvert},\quad\cos\beta=\frac{y}{\lvert\mathbf a\rvert},\quad\cos\gamma=\frac{z}{\lvert\mathbf a\rvert} | $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$
+F | 单位向量 | \mathbf a^\circ=\frac{\mathbf a}{\lvert\mathbf a\rvert}=(\cos\alpha,\cos\beta,\cos\gamma) | 与 $\mathbf a$ 同向且模为 $1$
+F | 共线条件 | \mathbf a\parallel\mathbf b\iff\mathbf a=\lambda\mathbf b\iff\frac{x_1}{x_2}=\frac{y_1}{y_2}=\frac{z_1}{z_2} | 分母为零时对应分量为零
+F | 两点间距离 | \lvert\overrightarrow{AB}\rvert=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2} | 空间两点距离公式
+# 8-2
+P | 数量积（点积） | $\mathbf a\cdot\mathbf b=\lvert\mathbf a\rvert\lvert\mathbf b\rvert\cos\theta$，坐标形式为 $x_1x_2+y_1y_2+z_1z_2$；数量积满足交换律、分配律，可用于求夹角、判断垂直和求投影。
+P | 向量积（叉积） | $\mathbf a\times\mathbf b$ 是一个同时垂直于 $\mathbf a$、$\mathbf b$ 的向量，方向由右手定则确定，模长 $\lvert\mathbf a\rvert\lvert\mathbf b\rvert\sin\theta$ 等于以它们为邻边的平行四边形面积；坐标形式用三阶行列式计算。
+P | 向量垂直与平行的判定 | 非零向量垂直 $\iff\mathbf a\cdot\mathbf b=0$；共线 $\iff\mathbf a\times\mathbf b=\mathbf 0$，坐标上表现为对应坐标成比例；单位向量模长为 $1$。
+P | 混合积 | $\mathbf a,\mathbf b,\mathbf c$ 的混合积记作 $[\mathbf a\,\mathbf b\,\mathbf c]=\mathbf a\cdot(\mathbf b\times\mathbf c)$，其绝对值等于以三向量为棱的平行六面体体积；三向量共面 $\iff[\mathbf a\,\mathbf b\,\mathbf c]=0$。
+F | 数量积 | \mathbf a\cdot\mathbf b=\lvert\mathbf a\rvert\lvert\mathbf b\rvert\cos\theta=x_1x_2+y_1y_2+z_1z_2 | 可用于求夹角与投影
+F | 夹角余弦 | \cos\theta=\frac{\mathbf a\cdot\mathbf b}{\lvert\mathbf a\rvert\lvert\mathbf b\rvert}=\frac{x_1x_2+y_1y_2+z_1z_2}{\sqrt{x_1^2+y_1^2+z_1^2}\sqrt{x_2^2+y_2^2+z_2^2}}| 分子为点积的绝对值，分母为两向量模长之积
+F | 向量积坐标式 | \mathbf a\times\mathbf b=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\x_1&y_1&z_1\\x_2&y_2&z_2\end{vmatrix} | 结果为向量，方向由右手定则判断
+F | 垂直与平行的坐标条件 | \mathbf a\perp\mathbf b\iff x_1x_2+y_1y_2+z_1z_2=0;\qquad \mathbf a\parallel\mathbf b\iff\mathbf a\times\mathbf b=\mathbf 0| 分母为零时要求对应分子为零，或直接用向量形式
+F | 混合积与体积 | [\mathbf a\,\mathbf b\,\mathbf c]=\begin{vmatrix}x_1&y_1&z_1\\x_2&y_2&z_2\\x_3&y_3&z_3\end{vmatrix} | 绝对值等于平行六面体体积
+# 8-3
+P | 平面的点法式方程 | 过点 $(x_0,y_0,z_0)$ 且以 $\mathbf n=(A,B,C)$ 为法向量的平面方程为 $A(x-x_0)+B(y-y_0)+C(z-z_0)=0$；这是求平面方程最常用的形式。
+P | 平面的一般方程 | $Ax+By+Cz+D=0$，其中 $(A,B,C)$ 是法向量；当 $D=0$ 时平面过原点；当 $A,B,C$ 中某个为零时平面平行于相应的坐标轴或坐标面。
+P | 平面的截距式与特殊位置 | 平面在三个坐标轴上的截距分别为 $a,b,c$（均不为零）时方程为 $\frac xa+\frac yb+\frac zc=1$；缺某一坐标变量的平面与对应坐标轴平行。
+P | 两平面的位置关系 | 两平面法向量分别为 $\mathbf n_1=(A_1,B_1,C_1)$、$\mathbf n_2=(A_2,B_2,C_2)$：平行 $\iff$ 法向量共线；垂直 $\iff A_1A_2+B_1B_2+C_1C_2=0$；夹角余弦由法向量夹角确定。
+P | 点到平面的距离 | 点 $(x_0,y_0,z_0)$ 到平面 $Ax+By+Cz+D=0$ 的距离为 $d=\frac{\lvert Ax_0+By_0+Cz_0+D\rvert}{\sqrt{A^2+B^2+C^2}}$。
+F | 点法式方程 | A(x-x_0)+B(y-y_0)+C(z-z_0)=0 | 法向量 $\mathbf n=(A,B,C)$
+F | 平面一般方程 | Ax+By+Cz+D=0 | $A,B,C$ 不全为零
+F | 截距式方程 | \frac xa+\frac yb+\frac zc=1 | $a,b,c$ 分别为 $x,y,z$ 轴上的截距，均不为零
+F | 平面夹角 | \cos\theta=\frac{\lvert A_1A_2+B_1B_2+C_1C_2\rvert}{\sqrt{A_1^2+B_1^2+C_1^2}\sqrt{A_2^2+B_2^2+C_2^2}} | 两平面法向量的夹角
+F | 点到平面距离 | d=\frac{\lvert Ax_0+By_0+Cz_0+D\rvert}{\sqrt{A^2+B^2+C^2}}| 把点坐标代入平面方程取绝对值，分母为法向量模长
+# 8-4
+P | 空间直线的点向式与参数方程 | 过点 $(x_0,y_0,z_0)$ 且平行于非零向量 $\mathbf s=(m,n,p)$ 的直线，对称式方程为 $\frac{x-x_0}{m}=\frac{y-y_0}{n}=\frac{z-z_0}{p}$，参数方程为 $x=x_0+mt$、$y=y_0+nt$、$z=z_0+pt$。
+P | 空间直线的一般方程与两点式 | 空间直线可看作两个不平行平面的交线，由两个平面方程联立表示；过两点 $A,B$ 的直线方向向量可取 $\overrightarrow{AB}$，再写点向式方程。
+P | 直线与平面的位置关系 | 设直线方向向量 $\mathbf s=(m,n,p)$，平面法向量 $\mathbf n=(A,B,C)$：直线与平面平行 $\iff\mathbf s\cdot\mathbf n=0$；直线与平面垂直 $\iff\mathbf s\parallel\mathbf n$；直线在平面内还需直线上一点满足平面方程。
+P | 直线与平面、两直线的夹角 | 直线与平面夹角 $\varphi$ 满足 $\sin\varphi=\frac{\lvert Am+Bn+Cp\rvert}{\lvert\mathbf n\rvert\lvert\mathbf s\rvert}$；两直线夹角余弦等于两方向向量夹角余弦的绝对值。
+F | 直线对称式方程 | \frac{x-x_0}{m}=\frac{y-y_0}{n}=\frac{z-z_0}{p} | 方向向量 $\mathbf s=(m,n,p)$
+F | 直线参数方程 | \begin{cases}x=x_0+mt\\y=y_0+nt\\z=z_0+pt\end{cases} | $t$ 为参数
+F | 直线与平面夹角 | \sin\varphi=\frac{\lvert Am+Bn+Cp\rvert}{\sqrt{A^2+B^2+C^2}\sqrt{m^2+n^2+p^2}} | 用方向向量与法向量计算
+F | 两直线夹角 | \cos\theta=\frac{\lvert m_1m_2+n_1n_2+p_1p_2\rvert}{\sqrt{m_1^2+n_1^2+p_1^2}\sqrt{m_2^2+n_2^2+p_2^2}} | 方向向量夹角取锐角
+# 8-5
+P | 曲面方程的基本概念 | 若曲面 $S$ 上任一点的坐标都满足方程 $F(x,y,z)=0$，不在曲面上的点都不满足该方程，则称该方程为曲面 $S$ 的方程；曲面与平面的交线称为截痕，可通过截痕法研究曲面形状。
+P | 常见二次曲面 | 椭球面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$；椭圆抛物面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=\frac zc$；椭圆锥面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=\frac{z^2}{c^2}$；双曲面分单叶与双叶两种标准形。
+P | 旋转曲面 | 平面曲线绕某条坐标轴旋转所得曲面：绕 $z$ 轴旋转时，方程中把曲线方程里的 $y$ 换成 $\pm\sqrt{x^2+y^2}$（或 $x$ 换成该式），曲线方程中未出现的变量保持不变。
+P | 柱面 | 缺一个坐标变量的方程表示母线平行于该坐标轴的柱面；例如 $x^2+y^2=R^2$ 表示母线平行于 $z$ 轴的圆柱面，$y^2=2x$ 表示母线平行于 $z$ 轴的抛物柱面。
+F | 球面方程 | (x-a)^2+(y-b)^2+(z-c)^2=R^2 | 球心 $(a,b,c)$，半径 $R$
+F | 椭球面 | \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1 | $a,b,c>0$
+F | 椭圆抛物面与锥面 | \frac{x^2}{a^2}+\frac{y^2}{b^2}=z;\qquad \frac{x^2}{a^2}+\frac{y^2}{b^2}=\frac{z^2}{c^2} | 前者顶点在原点开口向上，后者为椭圆锥面
+F | 单叶/双叶双曲面 | \frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1;\qquad \frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=-1 | 前者单叶，后者双叶
+F | 柱面 | F(x,y)=0,\quad z\text{ 任意} | 母线平行于 $z$ 轴
+# 8-6
+P | 空间曲线的参数方程 | 空间曲线可表示为参数方程 $x=x(t)$、$y=y(t)$、$z=z(t)$，$t$ 在某个区间内变化；例如球面螺旋线为 $x=a\cos t$、$y=a\sin t$、$z=bt$。
+P | 空间曲线的一般方程 | 空间曲线常可看作两个曲面的交线，由联立方程组 $\begin{cases}F(x,y,z)=0\\G(x,y,z)=0\end{cases}$ 表示；通过消元可以研究其投影。
+P | 空间曲线在坐标面上的投影 | 消去一般方程组中的某个变量（如消去 $z$），得到 $H(x,y)=0$，它表示柱面；再加上原变量所在坐标面方程（如 $z=0$），即得到曲线在 $xOy$ 面上的投影曲线方程。
+P | 投影柱面与投影曲线的区别 | 消去 $z$ 得到的 $H(x,y)=0$ 是母线平行于 $z$ 轴的投影柱面，它在平面 $z=0$ 上的截痕才是投影曲线；求投影时不要漏掉坐标面方程。
+F | 空间曲线参数方程 | \begin{cases}x=x(t)\\y=y(t)\\z=z(t)\end{cases} | $t$ 为参数
+F | 空间曲线一般方程 | \begin{cases}F(x,y,z)=0\\G(x,y,z)=0\end{cases} | 表示两曲面的交线
+F | 投影柱面 | \text{由 }F(x,y,z)=0,\ G(x,y,z)=0\text{ 消去 }z\text{ 得 }H(x,y)=0 | 母线平行于 $z$ 轴
+F | 投影曲线 | \begin{cases}H(x,y)=0\\z=0\end{cases} | 投影柱面与 $xOy$ 面的交线
+F | 常见螺旋线 | x=a\cos t,\quad y=a\sin t,\quad z=bt | 圆柱螺旋线

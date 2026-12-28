@@ -1,0 +1,70 @@
+# 11-1
+P | 对弧长的曲线积分的概念 | 对平面曲线 $L$ 上的有界函数 $f(x,y)$，将 $L$ 分成小段 $\Delta s_i$，取点作和式 $\sum f(\xi_i,\eta_i)\Delta s_i$，当最大小段长度趋于零时极限存在，则称为 $f$ 在 $L$ 上对弧长的曲线积分，记作 $\int_L f(x,y)\,ds$。
+P | 对弧长曲线积分的性质 | 线性性质、对积分弧段的可加性、比较性质与估值性质；由于 $\Delta s_i>0$，对弧长的曲线积分与曲线方向无关，计算时积分上限总是大于下限。
+P | 参数方程下的计算 | 若曲线 $L$ 由 $x=x(t)$、$y=y(t)$（$\alpha\le t\le\beta$）给出，则 $\int_L f(x,y)\,ds=\int_\alpha^\beta f[x(t),y(t)]\sqrt{[x'(t)]^2+[y'(t)]^2}\,dt$；空间曲线还需加上 $[z'(t)]^2$。
+P | 直角坐标与极坐标形式 | 若 $L:y=y(x)$（$a\le x\le b$），则 $ds=\sqrt{1+[y'(x)]^2}\,dx$；若 $L:r=r(\theta)$（$\alpha\le\theta\le\beta$），则 $ds=\sqrt{r^2+(r')^2}\,d\theta$。
+F | 对弧长的曲线积分（参数式） | \int_L f(x,y)\,ds=\int_\alpha^\beta f[x(t),y(t)]\sqrt{[x'(t)]^2+[y'(t)]^2}\,dt | 要求 $\alpha<\beta$，$ds>0$
+F | 直角坐标形式 | \int_L f(x,y)\,ds=\int_a^b f[x,y(x)]\sqrt{1+[y'(x)]^2}\,dx | 曲线 $y=y(x)$，$a\le x\le b$
+F | 空间曲线形式 | \int_\Gamma f(x,y,z)\,ds=\int_\alpha^\beta f[x(t),y(t),z(t)]\sqrt{[x'(t)]^2+[y'(t)]^2+[z'(t)]^2}\,dt| 空间曲线对弧长积分要加上 $z'(t)^2$ 项
+F | 曲线质量 | m=\int_L\rho(x,y)\,ds | $\rho$ 为曲线线密度
+F | 方向无关性 | \int_{L^-}f\,ds=\int_{L^+}f\,ds | 与曲线方向无关
+# 11-2
+P | 对坐标的曲线积分的概念 | 对定向曲线 $L$，将曲线分成有向小弧段，取点作和式 $\sum[P(\xi_i,\eta_i)\Delta x_i+Q(\xi_i,\eta_i)\Delta y_i]$，极限存在时称为对坐标的曲线积分，记作 $\int_L P\,dx+Q\,dy$；物理上表示变力沿曲线做功。
+P | 对坐标曲线积分的性质 | 线性性质、对积分弧段的可加性；曲线方向相反时积分变号，即 $\int_{L^-}P\,dx+Q\,dy=-\int_L P\,dx+Q\,dy$。
+P | 参数方程下的计算 | 若 $L$ 由 $x=x(t)$、$y=y(t)$ 给出，$t$ 从起点对应的 $\alpha$ 变到终点对应的 $\beta$，则 $\int_L P\,dx+Q\,dy=\int_\alpha^\beta[P(x(t),y(t))x'(t)+Q(x(t),y(t))y'(t)]\,dt$；注意积分下限不一定小于上限，由方向决定。
+P | 两类曲线积分的关系 | 若曲线 $L$ 在点处的切向量方向余弦为 $(\cos\alpha,\cos\beta)$，则 $\int_L P\,dx+Q\,dy=\int_L(P\cos\alpha+Q\cos\beta)\,ds$；空间曲线形式为 $Px'+Qy'+Rz'$ 对应方向余弦。
+F | 参数方程计算 | \int_L P\,dx+Q\,dy=\int_\alpha^\beta\left[P(x(t),y(t))x'(t)+Q(x(t),y(t))y'(t)\right]dt | $\alpha$ 对应起点，$\beta$ 对应终点
+F | 两类曲线积分关系 | \int_L P\,dx+Q\,dy=\int_L(P\cos\alpha+Q\cos\beta)\,ds | $(\cos\alpha,\cos\beta)$ 为切线单位向量的方向余弦
+F | 直角坐标形式 | \int_L P\,dx+Q\,dy=\int_a^b\left[P(x,y(x))+Q(x,y(x))y'(x)\right]dx | 曲线 $y=y(x)$，$x$ 从 $a$ 到 $b$
+F | 空间曲线形式 | \int_\Gamma P\,dx+Q\,dy+R\,dz=\int_\alpha^\beta(Px'+Qy'+Rz')\,dt| 空间有向曲线积分按 $x,y,z$ 三个分量展开
+F | 反向变号 | \int_{-L}P\,dx+Q\,dy=-\int_L P\,dx+Q\,dy | 与方向有关是有向曲线积分的特点
+# 11-3
+P | 格林公式 | 设闭区域 $D$ 由分段光滑正向闭曲线 $L$ 围成，函数 $P,Q$ 在 $D$ 上具有一阶连续偏导数，则 $\oint_L P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy$；正向指沿曲线前进时区域始终在左侧。
+P | 格林公式的应用条件 | 要求 $L$ 是闭曲线、取正向、$P,Q$ 在闭区域上连续可偏导；如果 $L$ 不封闭，可补上辅助曲线；如果区域内有奇点，需要挖去小区域后再应用。
+P | 平面曲线积分与路径无关的条件 | 在单连通区域内，$P,Q$ 具有一阶连续偏导数，则以下等价：沿任意闭曲线积分为零；积分与路径无关；$P\,dx+Q\,dy$ 是某个函数的全微分；$\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$。
+P | 求原函数与计算 | 若验证 $\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$，则可选择方便路径（如折线）计算积分；也可求 $u(x,y)$ 使 $u_x=P$、$u_y=Q$，则积分等于 $u(B)-u(A)$。
+F | 格林公式 | \oint_L P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy | $L$ 为 $D$ 的正向边界
+F | 面积公式 | A=\frac12\oint_L x\,dy-y\,dx=\oint_L x\,dy=-\oint_L y\,dx | $L$ 为区域正向边界
+F | 路径无关判别 | \frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}\ \text{（单连通区域内）}\iff\int_L P\,dx+Q\,dy\text{ 与路径无关} | 也等价于沿任意闭曲线积分为零
+F | 全微分求积 | du=P\,dx+Q\,dy\Rightarrow\int_A^B P\,dx+Q\,dy=u(B)-u(A) | 其中 $u_x=P,\ u_y=Q$
+F | 奇点挖洞公式 | \oint_{L}\frac{x\,dy-y\,dx}{x^2+y^2}=2\pi\ (L\text{ 正向包围原点}) | 被积函数在原点无定义，不能直接用格林公式
+# 11-4
+P | 对面积的曲面积分的概念 | 设 $\Sigma$ 为光滑曲面，$f(x,y,z)$ 在 $\Sigma$ 上有界，将 $\Sigma$ 分成小曲面块 $\Delta S_i$，取点上函数值作和式的极限，称为 $f$ 在 $\Sigma$ 上对面积的曲面积分，记作 $\iint_\Sigma f(x,y,z)\,dS$。
+P | 对面积曲面积分的性质 | 线性性质、对曲面的可加性、比较性质与估值性质；因为面积微元 $\Delta S_i>0$，对面积的曲面积分与曲面的侧无关。
+P | 投影法计算 | 若曲面 $\Sigma$ 由 $z=z(x,y)$ 给出，在 $xOy$ 面上的投影区域为 $D_{xy}$，则 $\iint_\Sigma f\,dS=\iint_{D_{xy}}f[x,y,z(x,y)]\sqrt{1+z_x^2+z_y^2}\,dxdy$；也可投影到 $yOz$ 面或 $zOx$ 面。
+P | 物理应用 | 对面积的曲面积分可用于求曲面质量 $m=\iint_\Sigma\rho\,dS$、曲面的质心坐标以及转动惯量等；当 $f\equiv1$ 时积分值等于曲面面积。
+F | 投影到 $xOy$ 面 | \iint_\Sigma f(x,y,z)\,dS=\iint_{D_{xy}}f[x,y,z(x,y)]\sqrt{1+z_x^2+z_y^2}\,dxdy | 曲面 $z=z(x,y)$
+F | 投影到 $yOz$ 面 | \iint_\Sigma f(x,y,z)\,dS=\iint_{D_{yz}}f[x(y,z),y,z]\sqrt{1+x_y^2+x_z^2}\,dydz | 曲面 $x=x(y,z)$
+F | 曲面面积 | A=\iint_\Sigma dS | 当 $f=1$ 时的积分值
+F | 曲面质量 | m=\iint_\Sigma\rho(x,y,z)\,dS | $\rho$ 为曲面面密度
+F | 方向无关性 | \iint_{\Sigma}f\,dS\text{ 与曲面的侧无关} | 因为面积微元恒为正
+# 11-5
+P | 对坐标的曲面积分的概念 | 设 $\Sigma$ 是有向曲面，函数 $P,Q,R$ 在 $\Sigma$ 上有界，对坐标的曲面积分定义为 $\iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy$，物理上表示流体或向量场通过有向曲面的流量（通量）。
+P | 曲面的侧与方向 | 曲面有两侧，可用单位法向量 $\mathbf n=(\cos\alpha,\cos\beta,\cos\gamma)$ 确定所取的侧；改变曲面的侧，对坐标的曲面积分变号，即 $\iint_{\Sigma^-}=-\iint_{\Sigma^+}$。
+P | 投影法计算 | 计算 $\iint_\Sigma R\,dxdy$ 时，将 $\Sigma$ 投影到 $xOy$ 面：若取上侧（法向量的 $z$ 分量为正），取正号；取下侧取负号。$\iint_\Sigma P\,dydz$ 投影到 $yOz$ 面（前正后负），$\iint_\Sigma Q\,dzdx$ 投影到 $zOx$ 面（右正左负）。
+P | 两类曲面积分的关系 | $\iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy=\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,dS$，其中方向余弦是曲面在指定侧的单位法向量。
+F | 投影计算（$dxdy$） | \iint_\Sigma R\,dxdy=\pm\iint_{D_{xy}}R[x,y,z(x,y)]\,dxdy | 上侧取正，下侧取负
+F | 投影计算（$dydz$） | \iint_\Sigma P\,dydz=\pm\iint_{D_{yz}}P[x(y,z),y,z]\,dydz | 前侧（法向量 $x$ 分量为正）取正，后侧取负
+F | 两类曲面积分关系 | \begin{gathered}\iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy\\=\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\,dS\end{gathered} | $(\cos\alpha,\cos\beta,\cos\gamma)$ 为指定侧单位法向量
+F | 换侧变号 | \begin{gathered}\iint_{\Sigma^-}P\,dydz+Q\,dzdx+R\,dxdy\\=-\iint_{\Sigma^+}P\,dydz+Q\,dzdx+R\,dxdy\end{gathered} | 对坐标的曲面积分与曲面所取的侧有关
+F | 曲面法向量 | \mathbf n=\pm\frac{(z_x,z_y,-1)}{\sqrt{1+z_x^2+z_y^2}}\quad(\Sigma:z=z(x,y)) | 上侧取 $(-z_x,-z_y,1)$ 对应正号
+# 11-6
+P | 高斯公式 | 设空间闭区域 $\Omega$ 由分片光滑闭曲面 $\Sigma$ 围成，$P,Q,R$ 在 $\Omega$ 上具有一阶连续偏导数，则 $\iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy=\iiint_\Omega\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)dV$，其中 $\Sigma$ 取外侧。
+P | 通量与散度 | 向量场 $\mathbf F=(P,Q,R)$ 通过有向曲面 $\Sigma$ 的通量为 $\Phi=\iint_\Sigma\mathbf F\cdot\mathbf n\,dS=\iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy$；散度 $\operatorname{div}\mathbf F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}$ 表示源的强度。
+P | 高斯公式的散度形式 | 高斯公式可写为 $\iint_\Sigma\mathbf F\cdot\mathbf n\,dS=\iiint_\Omega\operatorname{div}\mathbf F\,dV$；它说明通过闭曲面的净通量等于区域内散度的三重积分（散度定理）。
+P | 使用高斯公式的技巧 | 先检查曲面是否封闭、方向是否为外侧；若曲面不封闭，可补上辅助曲面使其封闭，再减去补面上的积分；若区域内有奇点，需要挖去小区域后应用并取极限。
+F | 高斯公式 | \iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy=\iiint_\Omega\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)dV | $\Sigma$ 为 $\Omega$ 的外侧闭曲面
+F | 散度 | \operatorname{div}\mathbf F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z} | $\mathbf F=(P,Q,R)$
+F | 通量 | \Phi=\iint_\Sigma\mathbf F\cdot\mathbf n\,dS=\iint_\Sigma P\,dydz+Q\,dzdx+R\,dxdy | $\mathbf n$ 为指定侧单位法向量
+F | 高斯公式散度形式 | \iint_\Sigma\mathbf F\cdot\mathbf n\,dS=\iiint_\Omega\operatorname{div}\mathbf F\,dV | 闭曲面外侧
+F | 补面法 | \iint_\Sigma\mathbf F\cdot\mathbf n\,dS=\iiint_\Omega\operatorname{div}\mathbf F\,dV-\iint_{\Sigma_1}\mathbf F\cdot\mathbf n\,dS | 补上辅助曲面 $\Sigma_1$ 构成闭曲面
+# 11-7
+P | 斯托克斯公式 | 设 $\Gamma$ 为分段光滑空间有向闭曲线，$\Sigma$ 是以 $\Gamma$ 为边界的有向曲面，$\Gamma$ 的方向与 $\Sigma$ 的侧符合右手法则，则 $\oint_\Gamma P\,dx+Q\,dy+R\,dz=\iint_\Sigma\operatorname{rot}\mathbf F\cdot\mathbf n\,dS$，其中 $\mathbf F=(P,Q,R)$。
+P | 旋度 | 向量场 $\mathbf F=(P,Q,R)$ 的旋度为 $\operatorname{rot}\mathbf F=\nabla\times\mathbf F$，其坐标式为 $\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z},\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x},\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)$；旋度描述向量场的旋转程度。
+P | 环流量 | 沿有向闭曲线的曲线积分 $\oint_\Gamma\mathbf F\cdot d\mathbf r$ 称为向量场沿 $\Gamma$ 的环流量；斯托克斯公式说明环流量等于旋度通过以 $\Gamma$ 为边界的曲面的通量。
+P | 空间曲线积分与路径无关 | 在单连通空间区域内，若 $\mathbf F$ 具有连续偏导数，则 $\operatorname{rot}\mathbf F=\mathbf 0$ 等价于沿任意闭曲线积分为零、曲线积分与路径无关、$\mathbf F$ 为某函数的梯度场；可用斯托克斯公式证明。
+F | 斯托克斯公式 | \begin{gathered}\oint_\Gamma P\,dx+Q\,dy+R\,dz\\=\iint_\Sigma\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\right)dydz+\left(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\right)dzdx\\+\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy\end{gathered} | $\Gamma$ 与 $\Sigma$ 方向符合右手法则
+F | 旋度 | \operatorname{rot}\mathbf F=\nabla\times\mathbf F=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\\frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\P&Q&R\end{vmatrix} | $\mathbf F=(P,Q,R)$
+F | 旋度形式 | \oint_\Gamma\mathbf F\cdot d\mathbf r=\iint_\Sigma(\operatorname{rot}\mathbf F)\cdot\mathbf n\,dS | 从 $\Gamma$ 方向看，$\Sigma$ 位于左侧
+F | 空间路径无关条件 | \operatorname{rot}\mathbf F=\mathbf 0\iff\oint_\Gamma\mathbf F\cdot d\mathbf r=0\ \text{（单连通区域内）} | 也等价于 $\mathbf F=\nabla u$
+F | 旋度坐标式 | \begin{gathered}\operatorname{rot}\mathbf F=\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z},\right.\\\left.\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x},\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\end{gathered} | 记忆口诀：后减前，按 $x\to y\to z$ 轮换

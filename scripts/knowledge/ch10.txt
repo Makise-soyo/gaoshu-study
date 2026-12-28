@@ -1,0 +1,49 @@
+# 10-1
+P | 二重积分的概念 | 设 $f(x,y)$ 是有界闭区域 $D$ 上的有界函数，将 $D$ 任意分成 $n$ 个小闭区域 $\Delta\sigma_i$，取点 $(\xi_i,\eta_i)$ 作和式 $\sum f(\xi_i,\eta_i)\Delta\sigma_i$；当最大直径趋于零时极限存在，则称此极限为 $f$ 在 $D$ 上的二重积分。
+P | 可积性与几何意义 | 有界闭区域上的连续函数一定可积；有界且只在有限条光滑曲线上间断的函数也可积。当 $f(x,y)\ge0$ 时，二重积分表示以 $D$ 为底、以曲面 $z=f(x,y)$ 为顶的曲顶柱体体积。
+P | 二重积分的性质 | 二重积分具有线性性质、对区域的可加性、面积性质、比较性质、绝对值不等式和二重积分中值定理；这些性质是简化计算与证明不等式的重要依据。
+P | 对称性 | 若区域 $D$ 关于 $y$ 轴对称，被积函数关于 $x$ 为奇函数时积分为 $0$，为偶函数时等于一半区域上积分的 $2$ 倍；关于 $x$ 轴对称时类似地看关于 $y$ 的奇偶性。
+F | 二重积分定义 | \iint_D f(x,y)\,d\sigma=\lim_{\lambda\to0}\sum_{i=1}^{n}f(\xi_i,\eta_i)\Delta\sigma_i | $\lambda$ 为各小区域直径的最大值
+F | 区域面积 | \iint_D 1\,d\sigma=\sigma(D) | $\sigma(D)$ 为区域 $D$ 的面积
+F | 二重积分中值定理 | \iint_D f(x,y)\,d\sigma=f(\xi,\eta)\sigma(D) | $f$ 在有界闭区域 $D$ 上连续
+F | 比较与估值性质 | f(x,y)\le g(x,y)\Rightarrow\iint_D f\,d\sigma\le\iint_D g\,d\sigma | $\left\lvert\iint_D f\,d\sigma\right\rvert\le\iint_D\lvert f\rvert\,d\sigma$
+F | 对称性结论 | D\text{ 关于 }y\text{ 轴对称},\ f(-x,y)=-f(x,y)\Rightarrow\iint_D f\,d\sigma=0 | 若为偶函数则等于 $2\iint_{D_1}f\,d\sigma$
+# 10-2
+P | 直角坐标系下二重积分的计算 | 若区域 $D$ 可表示为 $a\le x\le b$、$\varphi_1(x)\le y\le\varphi_2(x)$（$X$ 型），则 $\iint_D f\,d\sigma=\int_a^b dx\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy$；$Y$ 型区域类似，先对 $x$ 后对 $y$ 积分。
+P | 积分次序的选择与交换 | 计算前先画区域草图，根据被积函数和边界形状选择先对哪个变量积分；若一种次序难以积分，可交换积分次序，把区域重新表示为另一种类型。
+P | 极坐标下二重积分的计算 | 作变换 $x=r\cos\theta$、$y=r\sin\theta$，面积元素 $d\sigma=r\,dr\,d\theta$；极坐标适合圆形、扇形、环形区域以及含 $x^2+y^2$ 的被积函数。
+P | 极坐标积分限的确定 | 从原点引出射线，确定 $\theta$ 的变化范围 $[\alpha,\beta]$；对固定的 $\theta$，射线穿过区域的入点、出点给出 $r$ 的下限 $r_1(\theta)$ 与上限 $r_2(\theta)$。
+F | 直角坐标（X型） | \iint_D f(x,y)\,dxdy=\int_a^b dx\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy | 先对 $y$ 积分，再对 $x$ 积分
+F | 直角坐标（Y型） | \iint_D f(x,y)\,dxdy=\int_c^d dy\int_{\psi_1(y)}^{\psi_2(y)}f(x,y)\,dx | 先对 $x$ 积分，再对 $y$ 积分
+F | 极坐标变换 | x=r\cos\theta,\quad y=r\sin\theta,\quad dxdy=r\,dr\,d\theta | 面积元素为 $r\,dr\,d\theta$
+F | 极坐标积分公式 | \iint_D f(x,y)\,dxdy=\int_\alpha^\beta d\theta\int_{r_1(\theta)}^{r_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr | 注意 $r$ 的积分限随 $\theta$ 变化
+F | 交换积分次序 | \int_a^b dx\int_{\varphi_1(x)}^{\varphi_2(x)}f\,dy=\int_c^d dy\int_{\psi_1(y)}^{\psi_2(y)}f\,dx | 先由原限画出区域，再按另一方向定限
+# 10-3
+P | 三重积分的概念 | 设 $f(x,y,z)$ 是空间有界闭区域 $\Omega$ 上的有界函数，将 $\Omega$ 分成小块 $\Delta v_i$，取点作和式的极限，若极限存在则称为 $f$ 在 $\Omega$ 上的三重积分，记作 $\iiint_\Omega f(x,y,z)\,dV$。
+P | 直角坐标系下三重积分的计算 | 投影法（先一后二）：把 $\Omega$ 投影到 $xOy$ 面得 $D_{xy}$，对 $(x,y)\in D_{xy}$，$z$ 从下曲面 $z_1(x,y)$ 到上曲面 $z_2(x,y)$，先对 $z$ 积分再做二重积分；截面法（先二后一）：先对固定 $z$ 的截面 $D_z$ 做二重积分，再对 $z$ 积分。
+P | 柱面坐标 | 令 $x=r\cos\theta$、$y=r\sin\theta$、$z=z$，则 $dV=r\,dr\,d\theta\,dz$；适用于旋转体、圆柱形区域、锥面或抛物面围成的区域。
+P | 球面坐标 | 令 $x=r\sin\varphi\cos\theta$、$y=r\sin\varphi\sin\theta$、$z=r\cos\varphi$，则 $dV=r^2\sin\varphi\,dr\,d\varphi\,d\theta$；其中 $r\ge0$、$0\le\varphi\le\pi$、$0\le\theta\le2\pi$，适用于球体、球缺、锥体区域。
+F | 投影法 | \iiint_\Omega f\,dV=\iint_{D_{xy}}dxdy\int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\,dz | 先对 $z$ 积分，再做二重积分
+F | 截面法 | \iiint_\Omega f\,dV=\int_c^d dz\iint_{D_z}f(x,y,z)\,dxdy | $D_z$ 为用平面 $z=$常数截得的截面
+F | 柱面坐标 | x=r\cos\theta,\ y=r\sin\theta,\ z=z,\qquad dV=r\,dr\,d\theta\,dz | 适用于圆柱形区域
+F | 球面坐标 | \begin{gathered}x=r\sin\varphi\cos\theta,\quad y=r\sin\varphi\sin\theta,\quad z=r\cos\varphi\\dV=r^2\sin\varphi\,dr\,d\varphi\,d\theta\end{gathered} | $\varphi$ 为与 $z$ 轴正向夹角
+F | 几何意义 | \iiint_\Omega 1\,dV=V(\Omega) | 表示空间区域 $\Omega$ 的体积
+# 10-4
+P | 重积分求曲面面积 | 设曲面由 $z=z(x,y)$ 给出，其在 $xOy$ 面上的投影区域为 $D$，则曲面面积为 $A=\iint_D\sqrt{1+z_x^2+z_y^2}\,dxdy$；曲面面积微元为 $dS=\sqrt{1+z_x^2+z_y^2}\,dxdy$。
+P | 质心 | 平面薄片的质量 $m=\iint_D\rho(x,y)\,d\sigma$，质心坐标 $\bar x=\frac1m\iint_D x\rho\,d\sigma$、$\bar y=\frac1m\iint_D y\rho\,d\sigma$；空间物体的质心公式类似，把二重积分换成三重积分。
+P | 转动惯量 | 平面薄片绕 $x$ 轴、$y$ 轴的转动惯量分别为 $I_x=\iint_D y^2\rho\,d\sigma$、$I_y=\iint_D x^2\rho\,d\sigma$；绕原点的转动惯量为 $I_O=\iint_D(x^2+y^2)\rho\,d\sigma$；空间物体绕 $x$ 轴则为 $\iiint_\Omega(y^2+z^2)\rho\,dV$。
+P | 引力 | 由万有引力定律，质量微元 $dm=\rho\,dV$ 对质量为 $m_0$ 的质点的引力微元方向沿两者连线，大小为 $Gm_0\,dm/r^2$；计算时先求引力微元，再按坐标方向分解并积分。
+F | 曲面面积 | A=\iint_D\sqrt{1+z_x^2+z_y^2}\,dxdy | 曲面 $z=z(x,y)$ 投影到 $xOy$ 面
+F | 平面薄片质心 | m=\iint_D\rho\,d\sigma,\qquad \bar x=\frac1m\iint_D x\rho\,d\sigma,\quad \bar y=\frac1m\iint_D y\rho\,d\sigma | $\rho(x,y)$ 为面密度
+F | 平面薄片转动惯量 | I_x=\iint_D y^2\rho\,d\sigma,\qquad I_y=\iint_D x^2\rho\,d\sigma,\qquad I_O=\iint_D(x^2+y^2)\rho\,d\sigma | 分别绕 $x$ 轴、$y$ 轴和原点
+F | 空间物体转动惯量 | I_x=\iiint_\Omega(y^2+z^2)\rho\,dV | $I_y=\iiint_\Omega(x^2+z^2)\rho\,dV$，$I_z=\iiint_\Omega(x^2+y^2)\rho\,dV$
+F | 引力公式 | dF=G\frac{m_0\,dm}{r^2},\qquad dm=\rho\,dV | 积分前需按坐标方向分解
+# 10-5
+P | 含参变量的积分 | 形如 $I(x)=\int_a^b f(x,y)\,dy$ 的积分称为含参变量积分；当 $f(x,y)$ 在矩形区域上连续时，$I(x)$ 在相应区间上连续。
+P | 积分号下求导 | 若 $f(x,y)$ 与 $f_x(x,y)$ 在矩形区域上连续，则可在积分号下对参数求导：$I'(x)=\int_a^b f_x(x,y)\,dy$；若积分上下限也含参数，则需要加上边界项。
+P | 变限含参积分的导数（莱布尼茨公式） | $\frac{d}{dx}\int_{\alpha(x)}^{\beta(x)}f(x,y)\,dy=\int_{\alpha(x)}^{\beta(x)}f_x(x,y)\,dy+f(x,\beta(x))\beta'(x)-f(x,\alpha(x))\alpha'(x)$。
+P | 交换积分次序与典型应用 | 在连续条件下，矩形区域上的二重积分可交换积分次序；含参变量积分常用于计算难以直接求出的定积分（如 $\int_0^{+\infty}\frac{\sin x}{x}dx$）以及证明积分恒等式，但必须先验证连续性等条件。
+F | 含参变量积分 | I(x)=\int_a^b f(x,y)\,dy | 参数为 $x$，积分变量为 $y$
+F | 积分号下求导 | I'(x)=\int_a^b f_x(x,y)\,dy | 要求 $f$ 与 $f_x$ 在矩形区域连续
+F | 莱布尼茨公式 | \begin{gathered}\frac{d}{dx}\int_{\alpha(x)}^{\beta(x)}f(x,y)\,dy=\int_{\alpha(x)}^{\beta(x)}f_x(x,y)\,dy\\+f(x,\beta(x))\beta^{\prime}(x)-f(x,\alpha(x))\alpha^{\prime}(x)\end{gathered} | 上限、下限都含参数时使用
+F | 交换积分次序 | \int_a^b dx\int_c^d f(x,y)\,dy=\int_c^d dy\int_a^b f(x,y)\,dx | $f$ 在矩形区域连续时成立

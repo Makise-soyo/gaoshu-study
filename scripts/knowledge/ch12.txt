@@ -1,0 +1,81 @@
+# 12-1
+P | 常数项级数的概念 | 给定数列 $u_1,u_2,\ldots,u_n,\ldots$，表达式 $\sum_{n=1}^{\infty}u_n$ 称为常数项级数；其前 $n$ 项和 $S_n=\sum_{k=1}^{n}u_k$ 称为部分和。若 $\lim_{n\to\infty}S_n=S$ 存在，则称级数收敛，否则发散。
+P | 收敛的必要条件 | 若级数 $\sum u_n$ 收敛，则必有 $\lim_{n\to\infty}u_n=0$；但通项趋于零只是必要条件，不是充分条件，例如调和级数 $\sum\frac1n$ 的通项趋于零却发散。
+P | 收敛级数的基本性质 | 收敛级数满足线性性质：两个收敛级数的线性组合仍收敛；在级数前面加上、去掉或改变有限项，不改变其敛散性；收敛级数的余项趋于零。
+P | 几何级数与 $p$-级数 | 几何级数 $\sum_{n=0}^{\infty}aq^n$ 当 $\lvert q\rvert<1$ 时收敛，和为 $\frac{a}{1-q}$，当 $\lvert q\rvert\ge1$ 时发散（$a\ne0$）；$p$-级数 $\sum\frac{1}{n^p}$ 当 $p>1$ 时收敛，当 $p\le1$ 时发散。
+F | 级数收敛定义 | \sum_{n=1}^{\infty}u_n=S\iff\lim_{n\to\infty}S_n=S,\quad S_n=\sum_{k=1}^{n}u_k | 余项 $r_n=S-S_n\to0$
+F | 收敛的必要条件 | \sum_{n=1}^{\infty}u_n\text{ 收敛}\Rightarrow\lim_{n\to\infty}u_n=0 | 逆命题不成立
+F | 几何级数 | \sum_{n=0}^{\infty}aq^n=\frac{a}{1-q}\quad(\lvert q\rvert<1) | $\lvert q\rvert\ge1$ 时发散（$a\ne0$）
+F | $p$-级数 | \sum_{n=1}^{\infty}\frac{1}{n^p}\text{ 收敛}\iff p>1 | $p=1$ 时为调和级数，发散
+F | 收敛级数的线性运算 | \sum u_n,\ \sum v_n\text{ 收敛}\Rightarrow\sum(\alpha u_n+\beta v_n)=\alpha\sum u_n+\beta\sum v_n| 两个收敛级数的线性组合仍收敛，和等于各自和的线性组合
+# 12-2
+P | 正项级数的审敛思路 | 正项级数部分和单调增加，因此收敛的充要条件是部分和有界；常用比较审敛法、比值审敛法、根值审敛法和积分审敛法判断其敛散性。
+P | 比较审敛法与极限形式 | 若 $0\le u_n\le v_n$，则大级数收敛可推出小级数收敛，小级数发散可推出大级数发散；极限形式：若 $\lim\frac{u_n}{v_n}=c$（$0<c<+\infty$），则两级数同敛散。
+P | 比值与根值审敛法 | 对正项级数，设 $\rho=\lim\frac{u_{n+1}}{u_n}$ 或 $\rho=\lim\sqrt[n]{u_n}$：当 $\rho<1$ 时收敛，$\rho>1$ 时发散；当 $\rho=1$ 时方法失效，需要改用其他方法。
+P | 交错级数与绝对收敛 | 交错级数若满足 $u_n$ 单调递减且趋于零，则收敛且余项绝对值不超过下一项；若 $\sum\lvert u_n\rvert$ 收敛则 $\sum u_n$ 绝对收敛，绝对收敛必收敛，但收敛不一定绝对收敛。
+F | 比较审敛法 | \begin{gathered}0\le u_n\le v_n:\quad\sum v_n\text{ 收敛}\Rightarrow\sum u_n\text{ 收敛}\\\sum u_n\text{ 发散}\Rightarrow\sum v_n\text{ 发散}\end{gathered} | 常与 $p$-级数、几何级数比较
+F | 比值审敛法 | \rho=\lim_{n\to\infty}\frac{u_{n+1}}{u_n} | $\rho<1$ 收敛，$\rho>1$ 发散，$\rho=1$ 失效
+F | 根值审敛法 | \rho=\lim_{n\to\infty}\sqrt[n]{u_n} | $\rho<1$ 收敛，$\rho>1$ 发散，$\rho=1$ 失效
+F | 莱布尼茨审敛法 | u_n>0,\ u_{n+1}\le u_n,\ \lim u_n=0\Rightarrow\sum(-1)^{n-1}u_n\text{ 收敛} | 余项满足 $\lvert r_n\rvert\le u_{n+1}$
+F | 绝对收敛 | \sum\lvert u_n\rvert\text{ 收敛}\Rightarrow\sum u_n\text{ 收敛} | 反之不成立，如交错调和级数条件收敛
+# 12-3
+P | 幂级数的概念与阿贝尔定理 | 形如 $\sum a_n(x-x_0)^n$ 的级数称为幂级数；若在 $x=x_1$ 处收敛，则对满足 $\lvert x-x_0\rvert<\lvert x_1-x_0\rvert$ 的 $x$ 绝对收敛；若在 $x=x_2$ 处发散，则对 $\lvert x-x_0\rvert>\lvert x_2-x_0\rvert$ 的 $x$ 发散。
+P | 收敛半径与收敛区间 | 幂级数的收敛点集是一个以 $x_0$ 为中心的区间，存在收敛半径 $R$（可为 $0$ 或 $+\infty$），使级数在 $\lvert x-x_0\rvert<R$ 内绝对收敛，在 $\lvert x-x_0\rvert>R$ 外发散；端点 $x=x_0\pm R$ 需单独判断，得到收敛域。
+P | 收敛半径的求法 | 若 $\lim\left\lvert\frac{a_{n+1}}{a_n}\right\rvert=\rho$，则 $R=\frac1\rho$（$\rho=0$ 时 $R=+\infty$，$\rho=+\infty$ 时 $R=0$）；也可用根值法 $\rho=\lim\sqrt[n]{\lvert a_n\rvert}$；缺项幂级数直接用通项比值或根值求。
+P | 幂级数的分析性质 | 幂级数在其收敛区间内连续，可逐项求导、逐项积分，且收敛半径不变；求导或积分后的幂级数在收敛区间内仍然收敛，但端点处的敛散性可能发生变化。
+F | 收敛半径公式 | R=\lim_{n\to\infty}\left\lvert\frac{a_n}{a_{n+1}}\right\rvert | 缺项时改用 $\lim\sqrt[n]{\lvert a_n\rvert}$ 或通项比值
+F | 收敛区间 | x\in(x_0-R,\ x_0+R)\Rightarrow\sum a_n(x-x_0)^n\text{ 绝对收敛} | 端点需单独代入判断
+F | 逐项求导 | \left(\sum_{n=0}^{\infty}a_nx^n\right)'=\sum_{n=1}^{\infty}na_nx^{n-1} | 收敛半径不变
+F | 逐项积分 | \int_0^x\sum_{n=0}^{\infty}a_nt^n\,dt=\sum_{n=0}^{\infty}\frac{a_n}{n+1}x^{n+1} | 收敛半径不变
+F | 几何级数和 | \sum_{n=0}^{\infty}x^n=\frac{1}{1-x}\quad(\lvert x\rvert<1) | 求幂级数和函数的基础
+# 12-4
+P | 泰勒级数与展开条件 | 若 $f(x)$ 在 $x_0$ 的某邻域内具有任意阶导数，则可写出泰勒级数 $\sum\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$；该级数在收敛区间内是否收敛于 $f(x)$，取决于余项是否趋于零。
+P | 直接展开法 | 计算 $f^{(n)}(x_0)$，写出泰勒级数，再求收敛半径与收敛域，并验证余项趋于零；这种方法适用于导数规律容易找的函数，但过程往往繁琐。
+P | 间接展开法 | 利用已知函数的麦克劳林展开式，通过变量代换、四则运算、逐项求导或逐项积分得到新函数的展开式；由于幂级数展开具有唯一性，结果就是该函数的泰勒级数。
+P | 常用麦克劳林展开式 | 熟记 $e^x$、$\sin x$、$\cos x$、$\ln(1+x)$、$(1+x)^\alpha$、$\frac{1}{1-x}$ 的展开式及收敛域，这是间接展开的基础；注意收敛域端点要具体判断。
+F | 泰勒级数 | f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n | 在收敛域内且余项 $R_n(x)\to0$
+F | 指数与正弦展开 | \begin{gathered}e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}\\\sin x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{(2n+1)!}\end{gathered} | 收敛域均为 $(-\infty,+\infty)$
+F | 余弦展开 | \cos x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n}}{(2n)!} | $(-\infty,+\infty)$
+F | 对数与几何展开 | \begin{gathered}\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}x^n\ (-1<x\le1)\\\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n\ (\lvert x\rvert<1)\end{gathered} | 注意 $\ln(1+x)$ 在 $x=1$ 收敛，$\frac1{1-x}$ 要求 $\lvert x\rvert<1$
+F | 二项式展开 | (1+x)^\alpha=1+\sum_{n=1}^{\infty}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n | 通常 $\lvert x\rvert<1$，端点视 $\alpha$ 而定
+# 12-5
+P | 幂级数在近似计算中的应用 | 利用函数展开式截断多项式近似计算函数值或积分，误差由余项估计；对于交错级数，截断误差绝对值不超过第一个被舍去的项的绝对值。
+P | 利用幂级数求极限与积分 | 求极限时把分子分母中的函数展开成幂级数，比较最低阶非零项；求积时先将被积函数展开为幂级数，再在收敛区间内逐项积分。
+P | 微分方程的幂级数解法 | 设解为 $y=\sum_{n=0}^{\infty}a_nx^n$，代入微分方程，整理同次幂系数并令其为零，得到 $a_n$ 的递推关系，再由初始条件确定自由系数，最后求出收敛半径。
+P | 欧拉公式 | 由指数、正弦、余弦的麦克劳林展开可推出欧拉公式 $e^{ix}=\cos x+i\sin x$；它把指数函数与三角函数联系起来，由此可得 $\cos x=\frac{e^{ix}+e^{-ix}}{2}$、$\sin x=\frac{e^{ix}-e^{-ix}}{2i}$。
+F | 交错级数误差 | \lvert r_n\rvert\le u_{n+1} | 适用于满足莱布尼茨条件的交错级数
+F | 常用近似展开 | e^x=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}+R_n | 根据精度要求选取项数
+F | 欧拉公式 | e^{ix}=\cos x+i\sin x | 常用形式 $e^{i\pi}+1=0$
+F | 幂级数解法 | y=\sum_{n=0}^{\infty}a_nx^n | 代入方程后比较 $x^n$ 的系数求递推式
+F | 逐项积分求积分 | \int_0^x f(t)\,dt=\sum_{n=0}^{\infty}\frac{a_n}{n+1}x^{n+1} | $f(t)=\sum a_nt^n$ 在收敛区间内
+# 12-6
+P | 函数项级数与一致收敛 | 设 $u_n(x)$ 是定义在区间 $I$ 上的函数列，$S_n(x)=\sum_{k=1}^n u_k(x)$；若 $\sup_{x\in I}\lvert S_n(x)-S(x)\rvert\to0$，则称级数在 $I$ 上一致收敛于 $S(x)$；一致收敛强于逐点收敛，关键在于 $N$ 不依赖于 $x$。
+P | 一致收敛的判别法 | 最常用的是魏尔斯特拉斯（Weierstrass）$M$ 判别法：若 $\lvert u_n(x)\rvert\le M_n$ 且正项级数 $\sum M_n$ 收敛，则函数项级数一致收敛；也可用柯西准则、狄利克雷判别法和阿贝尔判别法。
+P | 一致收敛级数的分析性质 | 若各项 $u_n(x)$ 在 $I$ 上连续且级数一致收敛，则和函数连续；在一致收敛条件下可逐项积分；若逐项求导后的级数一致收敛，则可以对和函数逐项求导。
+P | 一致收敛与逐点收敛的区别 | 逐点收敛只保证对每个固定的 $x$，部分和收敛于 $S(x)$；一致收敛要求整个区间上的误差上确界趋于零，从而保证连续性、积分与求导运算可以和求和交换次序。
+F | 一致收敛定义 | \sup_{x\in I}\lvert S_n(x)-S(x)\rvert\to0\quad(n\to\infty) | 关键：收敛速度与 $x$ 无关
+F | 魏尔斯特拉斯 $M$ 判别法 | \lvert u_n(x)\rvert\le M_n,\ \sum M_n\text{ 收敛}\Rightarrow\sum u_n(x)\text{ 一致收敛} | 优点：只用一个数项级数判断
+F | 一致收敛的柯西准则 | \forall\varepsilon>0,\exists N,\ n>N,\ p>0\Rightarrow\left\lvert\sum_{k=n+1}^{n+p}u_k(x)\right\rvert<\varepsilon,\ \forall x\in I| 关键是 $N$ 只与 $\varepsilon$ 有关，而与 $x$ 无关
+F | 逐项积分 | \int_a^b\sum_{n=1}^{\infty}u_n(x)\,dx=\sum_{n=1}^{\infty}\int_a^b u_n(x)\,dx | 要求级数在 $[a,b]$ 上一致收敛且各项连续
+F | 逐项求导 | \left(\sum_{n=1}^{\infty}u_n(x)\right)'=\sum_{n=1}^{\infty}u_n'(x) | 要求各项可导且逐项求导后的级数一致收敛
+F | 和函数连续性 | u_n\text{ 连续且 }\sum u_n\text{ 一致收敛}\Rightarrow S(x)\text{ 连续} | 逐点收敛不能保证连续性
+# 12-7
+P | 三角级数与三角函数系的正交性 | 形如 $\frac{a_0}{2}+\sum(a_n\cos nx+b_n\sin nx)$ 的级数称为三角级数；三角函数系 $1,\cos x,\sin x,\cos 2x,\sin 2x,\ldots$ 在 $[-\pi,\pi]$ 上正交，即不同函数乘积的积分为零。
+P | 傅里叶系数 | 设 $f(x)$ 是周期为 $2\pi$ 的周期函数，则可计算 $a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx$、$b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx$，称为 $f(x)$ 的傅里叶系数，对应级数称为傅里叶级数。
+P | 狄利克雷收敛定理 | 若 $f(x)$ 以 $2\pi$ 为周期，在一个周期内连续或只有有限个第一类间断点，并且至多有有限个极值点，则其傅里叶级数处处收敛；在连续点收敛于 $f(x)$，在间断点收敛于左右极限的平均值 $\frac{f(x^+)+f(x^-)}{2}$。
+P | 奇偶函数与半幅展开 | 偶函数的傅里叶级数只含余弦项，奇函数的傅里叶级数只含正弦项；在 $[0,\pi]$ 上定义的函数可通过偶延拓或奇延拓展开成正弦级数或余弦级数，分别称为半幅展开。
+F | 傅里叶系数 | a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx,\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx | $n=1,2,\ldots$
+F | 常数项系数 | \frac{a_0}{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)\,dx | 级数首项写成 $a_0/2$ 而不是 $a_0$
+F | 傅里叶级数 | f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx) | 用“$\sim$”表示形式展开
+F | 奇偶函数的展开 | f\text{ 偶}\Rightarrow b_n=0,\ f(x)\sim\frac{a_0}{2}+\sum a_n\cos nx | $f\text{ 奇}\Rightarrow a_n=0,\ f(x)\sim\sum b_n\sin nx$
+F | 间断点收敛值 | \text{在间断点 }x_0\text{ 处收敛于 }\frac{f(x_0^+)+f(x_0^-)}{2} | 连续点收敛于 $f(x_0)$
+# 12-8
+P | 一般周期函数的傅里叶级数 | 设 $f(x)$ 是以 $2l$ 为周期的周期函数，通过代换 $t=\frac{\pi x}{l}$ 可化为以 $2\pi$ 为周期的函数，从而得到周期为 $2l$ 的傅里叶级数 $\frac{a_0}{2}+\sum\left(a_n\cos\frac{n\pi x}{l}+b_n\sin\frac{n\pi x}{l}\right)$。
+P | 系数公式 | $a_n=\frac1l\int_{-l}^{l}f(x)\cos\frac{n\pi x}{l}\,dx$，$b_n=\frac1l\int_{-l}^{l}f(x)\sin\frac{n\pi x}{l}\,dx$，$a_0=\frac1l\int_{-l}^{l}f(x)\,dx$；计算时充分利用周期函数的积分性质可简化运算。
+P | 收敛性与奇偶性 | 狄利克雷收敛定理对周期 $2l$ 的函数同样成立：连续点收敛于函数值，间断点收敛于左右极限平均值；偶函数的傅里叶级数只含余弦项，奇函数只含正弦项。
+P | 半幅展开 | 对于定义在 $[0,l]$ 上的函数，若作偶延拓，则得到余弦级数，系数 $a_n=\frac2l\int_0^l f(x)\cos\frac{n\pi x}{l}\,dx$；若作奇延拓，则得到正弦级数，系数 $b_n=\frac2l\int_0^l f(x)\sin\frac{n\pi x}{l}\,dx$。
+F | 周期 $2l$ 的傅里叶级数 | f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi x}{l}+b_n\sin\frac{n\pi x}{l}\right) | 周期为 $2l$
+F | 系数公式 | a_n=\frac1l\int_{-l}^{l}f(x)\cos\frac{n\pi x}{l}\,dx,\qquad b_n=\frac1l\int_{-l}^{l}f(x)\sin\frac{n\pi x}{l}\,dx | $n=0,1,2,\ldots$，$b_0=0$
+F | 余弦级数（偶延拓） | a_n=\frac2l\int_0^l f(x)\cos\frac{n\pi x}{l}\,dx,\qquad f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos\frac{n\pi x}{l} | 把 $f(x)$ 在 $[0,l]$ 上偶延拓
+F | 正弦级数（奇延拓） | b_n=\frac2l\int_0^l f(x)\sin\frac{n\pi x}{l}\,dx,\qquad f(x)\sim\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{l} | 把 $f(x)$ 在 $[0,l]$ 上奇延拓
+F | 间断点收敛值 | \text{间断点处级数收敛于 }\frac{f(x^+)+f(x^-)}{2} | 连续点处收敛于 $f(x)$

@@ -43,6 +43,45 @@ def read_teaching_notes(path):
     return notes
 
 
+def read_knowledge(directory):
+    data = {}
+    for path in sorted(directory.glob('ch*.txt')):
+        current = None
+        for line_number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith('# '):
+                lesson_id = line[2:].strip()
+                assert lesson_id not in data, (path.name, line_number, lesson_id)
+                current = {'points': [], 'mustFormulas': []}
+                data[lesson_id] = current
+                continue
+            assert current is not None, (path.name, line_number, line)
+            kind = line[0]
+            if kind == 'P':
+                assert line.count('|') == 2, (path.name, line_number, line)
+                parts = line.split('|', 2)
+                assert len(parts) == 3 and parts[0].strip() == 'P', (path.name, line_number, line)
+                title, text = parts[1].strip(), parts[2].strip()
+                assert title and text and '|' not in title, (path.name, line_number, line)
+                current['points'].append({'title': title, 'text': text})
+            elif kind == 'F':
+                assert line.count('|') == 3, (path.name, line_number, line)
+                parts = line.split('|', 3)
+                assert len(parts) == 4 and parts[0].strip() == 'F', (path.name, line_number, line)
+                name, latex, note = (p.strip() for p in parts[1:])
+                assert name and latex and note not in ('...', '…'), (path.name, line_number, line)
+                assert '\\' in latex or latex.isascii(), (path.name, line_number, line)
+                current['mustFormulas'].append({'name': name, 'latex': latex, 'note': note})
+            else:
+                raise AssertionError((path.name, line_number, line))
+    for lesson_id, entry in data.items():
+        assert len(entry['points']) >= 3, (lesson_id, 'points', len(entry['points']))
+        assert len(entry['mustFormulas']) >= 3, (lesson_id, 'mustFormulas', len(entry['mustFormulas']))
+    return data
+
+
 teaching = read_teaching_notes(root/'scripts/expanded-lessons.txt')
 for line in (root/'scripts/course.txt').read_text().splitlines():
  if not line:continue
@@ -59,6 +98,14 @@ for line in (root/'scripts/course.txt').read_text().splitlines():
  lessons.append(lesson); chapter['lessons'].append(lid)
 assert [len(c['lessons']) for c in chapters]==[10,5,8,5,5,3,10,6,10,5,7,8]
 assert not teaching, tuple(teaching)
+
+knowledge = read_knowledge(root/'scripts/knowledge')
+assert set(knowledge) == {l['id'] for l in lessons}, (set(knowledge) ^ {l['id'] for l in lessons})
+for l in lessons:
+    entry = knowledge[l['id']]
+    l['points'] = entry['points']
+    l['mustFormulas'] = entry['mustFormulas']
+assert len({l['id'] for l in lessons}) == len(lessons)
 
 # ── 配套视频：B 站「一高数」高等数学（上/下）合集 ──
 video_meta={v['bvid']:v for v in json.loads((root/'scripts/video-meta.json').read_text(encoding='utf-8'))}
@@ -87,4 +134,6 @@ assert extras, 'extras missing'
 
 (root/'dist/data.js').write_text('window.COURSE='+json.dumps(dict(chapters=chapters,lessons=lessons,extras=extras),ensure_ascii=False)+';\n')
 mapped=sum(1 for l in lessons if l.get('videos'))
-print(f'Built {len(chapters)} chapters, {len(lessons)} lessons, {len(lessons)*2} exercises, {mapped} lessons with videos, {len(used)} videos ({len(extras)} extras)')
+point_count=sum(len(l['points']) for l in lessons)
+formula_count=sum(len(l['mustFormulas']) for l in lessons)
+print(f'Built {len(chapters)} chapters, {len(lessons)} lessons, {len(lessons)*2} exercises, {point_count} knowledge points, {formula_count} must-know formulas, {mapped} lessons with videos, {len(used)} videos ({len(extras)} extras)')

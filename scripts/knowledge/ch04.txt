@@ -1,0 +1,46 @@
+# 4-1
+P | 原函数与不定积分 | 若在区间 $I$ 上 $F'(x)=f(x)$，则称 $F(x)$ 是 $f(x)$ 的一个原函数；$f(x)$ 的全体原函数称为不定积分，记作 $\int f(x)\,dx=F(x)+C$，其中 $C$ 为任意常数。
+P | 原函数存在定理 | 如果函数 $f(x)$ 在区间上连续，那么它在该区间上一定存在原函数；初等函数在定义区间上连续，因此都有原函数，但其原函数不一定是初等函数。
+P | 不定积分的性质 | 不定积分与求导（微分）互为逆运算：$\frac{d}{dx}\int f(x)\,dx=f(x)$，$\int F'(x)\,dx=F(x)+C$；同时满足线性性质 $\int[af+bg]\,dx=a\int f\,dx+b\int g\,dx$。
+P | 基本积分表与直接积分法 | 基本积分表是求不定积分的基础，必须熟记；直接积分法就是通过代数变形、三角恒等式、拆项或配方，把被积函数化成基本积分表中的形式再逐项积分。
+F | 不定积分定义 | \int f(x)\,dx=F(x)+C\iff F'(x)=f(x) | 结果必须带任意常数 $C$
+F | 线性性质 | \int[\alpha f(x)+\beta g(x)]dx=\alpha\int f(x)dx+\beta\int g(x)dx | $\alpha,\beta$ 为常数
+F | 幂函数与指数函数积分 | \begin{gathered}\int x^\alpha dx=\frac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne-1),\qquad \int\frac{dx}{x}=\ln\lvert x\rvert+C\\\int e^xdx=e^x+C\end{gathered} | $\int a^xdx=\frac{a^x}{\ln a}+C$
+F | 三角函数积分 | \begin{gathered}\int\sin x\,dx=-\cos x+C,\qquad \int\cos x\,dx=\sin x+C\\\int\sec^2x\,dx=\tan x+C,\qquad \int\csc^2x\,dx=-\cot x+C\end{gathered} | $\int\tan x\,dx=-\ln\lvert\cos x\rvert+C$，$\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert+C$
+F | 反三角相关积分 | \int\frac{dx}{1+x^2}=\arctan x+C,\quad \int\frac{dx}{\sqrt{1-x^2}}=\arcsin x+C| 分母含 $x^2$ 或 $1-x^2$ 时优先联想反三角函数
+# 4-2
+P | 第一类换元法（凑微分） | 若被积表达式能写成 $f[\varphi(x)]\varphi'(x)\,dx$，则可令 $u=\varphi(x)$，化为 $\int f(u)\,du$；关键是观察出某个因子正好是另一部分复合内层的导数。
+P | 第二类换元法 | 当被积函数含有根式或不方便凑微分时，主动令 $x=\varphi(t)$，把积分化为 $\int f[\varphi(t)]\varphi'(t)\,dt$，求出结果后再回代 $t=\varphi^{-1}(x)$。
+P | 三角代换 | 含 $\sqrt{a^2-x^2}$ 时令 $x=a\sin t$，含 $\sqrt{a^2+x^2}$ 时令 $x=a\tan t$，含 $\sqrt{x^2-a^2}$ 时令 $x=a\sec t$；回代时借助直角三角形写出 $\sin t,\cos t,\tan t$ 与 $x$ 的关系。
+P | 其他代换技巧 | 含 $\sqrt[n]{ax+b}$ 时令 $t=\sqrt[n]{ax+b}$ 可消去根号；分母为二次三项式时先配方；三角有理式可用万能代换 $t=\tan\frac{x}{2}$。
+F | 第一类换元公式 | \int f[\varphi(x)]\varphi'(x)\,dx=\int f(u)\,du,\quad u=\varphi(x) | 熟练后可直接“凑微分”写出结果
+F | 常用凑微分 | dx=\frac1a\,d(ax+b),\quad x\,dx=\frac12\,d(x^2),\quad \frac{dx}{x}=d(\ln x),\quad e^xdx=d(e^x) | $\sin x\,dx=-d(\cos x)$
+F | 三角代换三型 | \sqrt{a^2-x^2}:x=a\sin t;\quad \sqrt{a^2+x^2}:x=a\tan t;\quad \sqrt{x^2-a^2}:x=a\sec t | 回代时注意 $t$ 的取值范围
+F | 根式代换 | \text{含 }\sqrt[n]{ax+b}\text{ 时令 }t=\sqrt[n]{ax+b} | 可化为有理函数积分
+# 4-3
+P | 分部积分法的公式与来源 | 由乘积的求导法则 $(uv)'=u'v+uv'$ 两边积分可得 $\int u\,dv=uv-\int v\,du$；当被积函数是两类不同函数相乘时，常考虑分部积分。
+P | 选取 $u$ 与 $dv$ 的原则 | 一般按照“反三角、对数、幂函数、三角、指数”的优先顺序选取 $u$，剩余部分作为 $dv$；同时要求 $dv$ 容易积分、积分后的 $\int v\,du$ 比原积分简单。
+P | 循环积分与递推 | 遇到 $\int e^{ax}\sin bx\,dx$ 或 $\int e^{ax}\cos bx\,dx$ 等循环型积分时，两次分部后把原积分移到等式一边解出；含 $x^n$ 与指数/三角乘积时可反复分部得到递推关系。
+P | 分部积分的注意事项 | 换元与分部经常结合使用；选定 $u$ 后要完整写出 $du$ 和 $v$；不要漏掉积分常数；若若干步后积分反而更复杂，应重新选择 $u$ 与 $dv$。
+F | 分部积分公式 | \int u\,dv=uv-\int v\,du | 也可写成 $\int uv'\,dx=uv-\int u'v\,dx$
+F | 选 u 的顺序口诀 | \text{反三角}\to\text{对数}\to\text{幂函数}\to\text{三角}\to\text{指数} | 越靠前越优先取作 $u$
+F | 典型分部积分 | \int\ln x\,dx=x\ln x-x+C,\qquad \int x e^x dx=(x-1)e^x+C | $\int x\sin x\,dx=-x\cos x+\sin x+C$
+F | 循环型积分结果 | \int e^{ax}\sin bx\,dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C | $\int e^{ax}\cos bx\,dx=\frac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C$
+# 4-4
+P | 有理函数积分的基本思路 | 有理函数先化为真分式；把分母在实数范围内分解成一次因式与不可约二次因式的乘积；再按部分分式展开成若干简单分式之和，逐项积分。
+P | 部分分式的形式 | 分母中的一次因式 $(x-a)^k$ 对应 $\frac{A_1}{x-a}+\cdots+\frac{A_k}{(x-a)^k}$；不可约二次因式 $(x^2+px+q)^k$ 对应 $\frac{B_1x+C_1}{x^2+px+q}+\cdots+\frac{B_kx+C_k}{(x^2+px+q)^k}$。
+P | 待定系数法 | 写出展开式后两边乘以分母，比较同次幂系数或代入特殊值求出待定系数；系数求出后分别积分，遇到二次式先配方。
+P | 可化为有理函数的积分 | 三角有理函数可用万能代换 $t=\tan\frac{x}{2}$ 化为有理函数；含简单根式的积分可用代换消去根号；注意积分结果中的对数要加绝对值。
+F | 部分分式一般形式 | \frac{P(x)}{Q(x)}=\text{多项式}+\sum\frac{A_i}{(x-a)^i}+\sum\frac{B_jx+C_j}{(x^2+px+q)^j} | 先化为真分式再分解
+F | 一次因式对应的积分 | \int\frac{dx}{x-a}=\ln\lvert x-a\rvert+C,\qquad \int\frac{dx}{(x-a)^k}=-\frac{1}{(k-1)(x-a)^{k-1}}+C\ (k>1)| $k=1$ 得对数，$k>1$ 按幂函数积分
+F | 二次因式对应的积分 | \int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa+C,\qquad \int\frac{dx}{x^2-a^2}=\frac{1}{2a}\ln\left\lvert\frac{x-a}{x+a}\right\rvert+C | 二次三项式先配方
+F | 万能代换 | t=\tan\frac x2\Rightarrow \sin x=\frac{2t}{1+t^2},\quad \cos x=\frac{1-t^2}{1+t^2},\quad dx=\frac{2\,dt}{1+t^2} | 适用于三角有理函数积分
+# 4-5
+P | 积分表的内容与查表步骤 | 积分表按被积函数类型分类，列出常用不定积分公式；查表前先把积分化为标准形式（配方、换元、恒等变形），再根据类型查出对应公式。
+P | 递推公式的用法 | 积分表中部分公式是递推公式，用来降低分母幂次或分子次数；使用时先确定初始项（如 $I_0$ 或 $I_1$），再逐次递推。
+P | 典型可查表积分 | 含 $\sqrt{a^2-x^2}$、$\sqrt{x^2\pm a^2}$、$x^2+a^2$ 的积分在表中都有现成公式；遇到高次幂或复杂分母时优先考虑递推公式。
+P | 查表后的检查 | 使用积分表后应对结果求导验证，检查符号、绝对值、定义域及积分常数；不同教材的积分表公式形式可能略有差异，以等价变形为准。
+F | 递推公式示例 | I_n=\int\frac{dx}{(x^2+a^2)^n}=\frac{x}{2a^2(n-1)(x^2+a^2)^{n-1}}+\frac{2n-3}{2a^2(n-1)}I_{n-1} | $n\ge2$，$I_1=\frac1a\arctan\frac xa+C$
+F | 含 $\sqrt{a^2-x^2}$ 的积分 | \int\sqrt{a^2-x^2}\,dx=\frac x2\sqrt{a^2-x^2}+\frac{a^2}{2}\arcsin\frac xa+C | $\lvert x\rvert\le a$
+F | 含 $\sqrt{x^2+a^2}$ 的积分 | \int\sqrt{x^2+a^2}\,dx=\frac x2\sqrt{x^2+a^2}+\frac{a^2}{2}\ln\left(x+\sqrt{x^2+a^2}\right)+C| 也可用三角代换 $x=a\tan t$ 推导
+F | 查表前的标准化 | \int\frac{dx}{x^2+px+q}\Rightarrow\text{配方后再套公式} | 含根式时可先换元或配方

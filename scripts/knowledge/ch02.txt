@@ -1,0 +1,48 @@
+# 2-1
+P | 导数定义与可导性 | 函数 $y=f(x)$ 在 $x_0$ 处的导数定义为增量比的极限 $f'(x_0)=\lim\limits_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$；极限存在则称可导，等价于左右导数都存在且相等。
+P | 可导与连续的关系 | 可导必连续，连续不一定可导；例如 $y=\lvert x\rvert$ 在 $x=0$ 连续但左右导数不相等，$y=\sqrt[3]{x}$ 在 $x=0$ 处导数为无穷大。
+P | 导数的几何与物理意义 | 导数 $f'(x_0)$ 是曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处切线的斜率；物理上，位移对时间的导数是瞬时速度，速度对时间的导数是加速度。
+P | 导数与切线、法线方程 | 曲线在点 $(x_0,y_0)$ 处的切线斜率为 $k=f'(x_0)$；若 $f'(x_0)\ne0$，法线斜率为 $-\frac{1}{f'(x_0)}$，法线与切线互相垂直。
+F | 导数定义式 | f'(x_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0} | 两种等价写法
+F | 左右导数 | f'(x_0)\text{ 存在}\iff f'_-(x_0)=f'_+(x_0) | 分段函数分界点必须分别求左右导数
+F | 切线方程 | y-y_0=f'(x_0)(x-x_0) | 切点为 $(x_0,y_0)$，要求 $f$ 在 $x_0$ 可导
+F | 法线方程 | y-y_0=-\frac{1}{f'(x_0)}(x-x_0)\quad(f'(x_0)\ne0) | $f'(x_0)=0$ 时法线为竖直线 $x=x_0$
+# 2-2
+P | 和差积商求导法则 | 两函数和、差的导数等于导数的和、差；乘积的导数为“前导后不导加前不导后导”；商的导数遵循“子导母减子母导，除以母平方”。
+P | 复合函数链式法则 | 若 $y=f(u)$、$u=g(x)$ 都可导，则复合函数 $y=f[g(x)]$ 的导数为 $y'=f'(u)\cdot g'(x)$，关键是由外向内逐层求导并相乘。
+P | 反函数求导法则 | 若 $x=\varphi(y)$ 单调可导且 $\varphi'(y)\ne0$，则其反函数 $y=f(x)$ 的导数为 $f'(x)=\frac{1}{\varphi'(y)}$，即反函数导数等于原函数导数的倒数。
+P | 基本导数公式 | 幂函数、指数函数、对数函数、三角函数、反三角函数都有固定导数公式，必须熟记；求导时先判断函数结构（是否复合、乘积、商），再按法则展开。
+F | 乘积与商的导数 | (uv)'=u'v+uv',\qquad \left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2} | 分母 $v\ne0$
+F | 链式法则 | \frac{dy}{dx}=f'(u)\,g'(x),\quad u=g(x) | 也可写为 $y'_x=y'_u\cdot u'_x$
+F | 反函数导数 | f'(x)=\frac{1}{\varphi'(y)},\quad y=f(x)\iff x=\varphi(y) | 要求 $\varphi'(y)\ne0$
+F | 基本导数公式（一） | (x^\alpha)'=\alpha x^{\alpha-1},\quad (e^x)'=e^x,\quad (a^x)'=a^x\ln a,\quad (\ln x)'=\frac1x | $(\log_a x)'=\frac{1}{x\ln a}$
+F | 基本导数公式（二） | (\sin x)'=\cos x,\quad (\cos x)'=-\sin x,\quad (\tan x)'=\sec^2 x | $(\cot x)'=-\csc^2 x$
+F | 反三角函数导数 | (\arcsin x)'=\frac{1}{\sqrt{1-x^2}},\quad (\arctan x)'=\frac{1}{1+x^2} | $(\arccos x)'=-\frac{1}{\sqrt{1-x^2}}$
+# 2-3
+P | 高阶导数的概念 | 二阶导数 $f''(x)$ 是一阶导数再求导，$n$ 阶导数是连续求导 $n$ 次的结果；记号有 $y^{(n)}$、$\frac{d^ny}{dx^n}$；求高阶导数通常先找规律再归纳。
+P | 莱布尼茨公式 | 两个函数乘积的 $n$ 阶导数可按二项式定理展开：$(uv)^{(n)}=\sum_{k=0}^n C_n^k u^{(n-k)}v^{(k)}$，适用于一个因子是多项式（高阶导数为零）的情形。
+P | 常见函数的 $n$ 阶导数 | $e^x$ 的各阶导数仍是自身；$\sin x$、$\cos x$ 的 $n$ 阶导数每四阶循环；$\frac{1}{1+x}$、$\ln(1+x)$ 可通过拆项或求导找规律。
+P | 隐函数与参数方程的高阶导数 | 隐函数求二阶导时，把一阶导数表达式代入并再次对 $x$ 求导；参数方程求二阶导数时分母是 $(x'(t))^3$，注意不能把 $\frac{d}{dt}$ 误当成 $\frac{d}{dx}$。
+F | 莱布尼茨公式 | (uv)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}u^{(n-k)}v^{(k)} | 组合数 $\binom{n}{k}=C_n^k$
+F | 正弦余弦的 $n$ 阶导数 | (\sin x)^{(n)}=\sin\left(x+\frac{n\pi}{2}\right),\qquad (\cos x)^{(n)}=\cos\left(x+\frac{n\pi}{2}\right) | 每四阶循环一次
+F | 指数与幂函数的 $n$ 阶导数 | (e^x)^{(n)}=e^x,\qquad (x^\alpha)^{(n)}=\alpha(\alpha-1)\cdots(\alpha-n+1)x^{\alpha-n} | 幂函数公式对任意实数 $\alpha$ 成立
+F | 分式与对数的 $n$ 阶导数 | \left(\frac{1}{1+x}\right)^{(n)}=\frac{(-1)^n n!}{(1+x)^{n+1}},\qquad [\ln(1+x)]^{(n)}=\frac{(-1)^{n-1}(n-1)!}{(1+x)^n} | $n\ge1$
+# 2-4
+P | 隐函数求导法 | 方程 $F(x,y)=0$ 确定 $y$ 为 $x$ 的隐函数时，两边对 $x$ 求导，把 $y$ 看作 $x$ 的函数，含 $y$ 的项按复合函数求导，再解出 $y'$。
+P | 对数求导法 | 对幂指函数 $y=u(x)^{v(x)}$ 或由多个因子连乘除构成的函数，先两边取对数化为和差，再对 $x$ 求导，最后解出 $y'$，可避免复杂的乘积与商法则。
+P | 参数方程求导 | 参数方程 $x=\varphi(t)$、$y=\psi(t)$ 确定 $y$ 与 $x$ 的关系时，$\frac{dy}{dx}=\frac{\psi'(t)}{\varphi'(t)}$；求二阶导必须对 $t$ 求导后再除以 $\varphi'(t)$。
+P | 相关变化率 | 当两个或多个变量都随时间变化且满足某个方程时，对时间 $t$ 求导得到它们变化率之间的关系，再代入已知变化率求未知变化率。
+F | 参数方程一阶导数 | \frac{dy}{dx}=\frac{\psi'(t)}{\varphi'(t)}\quad(\varphi'(t)\ne0) | 适用于 $x=\varphi(t),\,y=\psi(t)$
+F | 参数方程二阶导数 | \frac{d^2y}{dx^2}=\frac{\psi''(t)\varphi'(t)-\psi'(t)\varphi''(t)}{[\varphi'(t)]^3} | 分母是 $\varphi'(t)$ 的三次方
+F | 隐函数求导公式 | \frac{dy}{dx}=-\frac{F_x}{F_y}\quad(F_y\ne0) | 也可直接两边对 $x$ 求导后解出
+F | 幂指函数导数 | y=u^v\Rightarrow y'=u^v\left(v'\ln u+\frac{vu'}{u}\right) | 由 $y=e^{v\ln u}$ 求导得到
+# 2-5
+P | 微分的定义 | 若函数增量 $\Delta y=f(x_0+\Delta x)-f(x_0)$ 可表示为 $A\Delta x+o(\Delta x)$，其中 $A$ 与 $\Delta x$ 无关，则称函数在 $x_0$ 可微，$dy=A\Delta x$。一元函数可微与可导等价，且 $A=f'(x_0)$。
+P | 微分的几何意义 | 微分 $dy$ 是曲线在点 $(x_0,f(x_0))$ 处切线的纵坐标增量，$\Delta y$ 是曲线的纵坐标增量；当 $\Delta x$ 很小时，用切线增量近似替代曲线增量。
+P | 一阶微分形式不变性 | 不论 $u$ 是自变量还是中间变量，只要 $y=f(u)$ 可导，都有 $dy=f'(u)\,du$；这一性质使微分运算与复合求导可以统一处理。
+P | 微分在近似计算与误差估计中的应用 | 当 $\Delta x$ 很小时，$f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x$；绝对误差 $\lvert\Delta y\rvert\approx\lvert f'(x_0)\rvert\lvert\Delta x\rvert$，相对误差约为绝对误差除以函数值。
+F | 微分公式 | dy=f'(x)\,dx,\qquad \Delta y\approx f'(x)\Delta x | 一元函数可微等价于可导
+F | 微分四则运算法则 | d(u\pm v)=du\pm dv,\quad d(uv)=v\,du+u\,dv,\quad d\left(\frac{u}{v}\right)=\frac{v\,du-u\,dv}{v^2} | 与求导法则对应
+F | 一阶微分形式不变性 | dy=f'(u)\,du | $u$ 可为中间变量
+F | 近似计算公式 | f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x | 特别地，$x$ 很小时 $f(x)\approx f(0)+f'(0)x$
+F | 相对误差估计 | \frac{\lvert\Delta y\rvert}{\lvert y\rvert}\approx\frac{\lvert f'(x_0)\rvert\lvert\Delta x\rvert}{\lvert f(x_0)\rvert} | 要求 $f(x_0)\ne0$

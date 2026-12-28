@@ -1,0 +1,29 @@
+# 6-1
+P | 定积分的元素法思想 | 若所求量 $U$ 与区间 $[a,b]$ 有关，且对区间具有可加性，就可以在小区间 $[x,x+dx]$ 上“以直代曲、以不变代变”，用线性部分近似代替 $U$ 的增量，得到微元 $dU=f(x)\,dx$，再在 $[a,b]$ 上积分。
+P | 元素法的步骤 | 第一步选积分变量并确定变化区间；第二步在小区间上求出所求量的近似值 $dU=f(x)dx$，使其与真实增量之差是 $dx$ 的高阶无穷小；第三步写出积分 $U=\int_a^b f(x)\,dx$ 并计算。
+P | 使用元素法的注意点 | 所求量必须对区间具有可加性；微元的量纲要正确；积分变量选取要使图形边界和积分限容易表示；遇到分段边界或交点，要分区间写微元。
+P | 常见微元 | 平面图形面积微元 $dA=f(x)dx$；旋转体体积微元 $dV=\pi y^2dx$；弧长微元 $ds=\sqrt{1+(y')^2}dx$；功微元 $dW=F(x)dx$。
+F | 元素法基本公式 | U=\int_a^b dU=\int_a^b f(x)\,dx | 要求 $\Delta U-dU=o(\Delta x)$
+F | 面积微元 | dA=\lvert f(x)-g(x)\rvert\,dx | 微元必须始终非负
+F | 旋转体体积微元 | dV=\pi y^2\,dx | 绕 $x$ 轴旋转
+F | 弧微分 | ds=\sqrt{1+(y')^2}\,dx | 参数式 $ds=\sqrt{(x')^2+(y')^2}\,dt$
+# 6-2
+P | 直角坐标下的平面面积 | 由上下两条曲线 $y=f(x)$、$y=g(x)$（设 $f(x)\ge g(x)$）与直线 $x=a$、$x=b$ 围成的面积为 $\int_a^b[f(x)-g(x)]\,dx$；若上下位置发生变化，需要在交点处拆分区间。
+P | 极坐标下的平面面积 | 由极坐标曲线 $\rho=\rho(\theta)$ 与射线 $\theta=\alpha$、$\theta=\beta$ 围成的曲边扇形面积为 $\frac12\int_\alpha^\beta\rho^2(\theta)\,d\theta$；两条曲线之间则为 $\frac12\int_\alpha^\beta(\rho_1^2-\rho_2^2)\,d\theta$。
+P | 旋转体体积 | 绕 $x$ 轴旋转时用圆盘微元 $dV=\pi [f(x)]^2dx$；绕 $y$ 轴旋转可用柱壳微元 $dV=2\pi x f(x)\,dx$；也可用截面法 $V=\int_a^b A(x)\,dx$，其中 $A(x)$ 是垂直于旋转轴方向的截面积。
+P | 平面曲线的弧长 | 直角坐标下 $s=\int_a^b\sqrt{1+(y')^2}\,dx$；参数方程下 $s=\int_\alpha^\beta\sqrt{(x')^2+(y')^2}\,dt$；极坐标下 $s=\int_\alpha^\beta\sqrt{\rho^2+(\rho')^2}\,d\theta$。
+F | 两曲线围成的面积 | A=\int_a^b[f(x)-g(x)]\,dx,\quad f(x)\ge g(x) | 若曲线交叉，按交点分段积分
+F | 极坐标曲边扇形面积 | A=\frac12\int_\alpha^\beta\rho^2(\theta)\,d\theta | 两条曲线间用 $\rho_1^2-\rho_2^2$
+F | 圆盘法与柱壳法 | V_x=\pi\int_a^b[f(x)]^2\,dx,\qquad V_y=2\pi\int_a^b x f(x)\,dx | 圆盘法绕 $x$ 轴；柱壳法绕 $y$ 轴（$f(x)\ge0$）
+F | 截面法体积 | V=\int_a^b A(x)\,dx | $A(x)$ 为垂直于 $x$ 轴的截面积
+F | 平面曲线弧长 | s=\int_a^b\sqrt{1+(y')^2}\,dx | 参数式：$s=\int_\alpha^\beta\sqrt{(x'(t))^2+(y'(t))^2}\,dt$
+F | 极坐标曲线弧长 | s=\int_\alpha^\beta\sqrt{\rho^2+(\rho')^2}\,d\theta | $\rho=\rho(\theta)$
+# 6-3
+P | 变力做功 | 若物体在变力 $F(x)$ 作用下沿 $x$ 轴从 $x=a$ 移动到 $x=b$，且力与位移方向一致，则功为 $W=\int_a^b F(x)\,dx$；若方向相反，则取负号或加绝对值。
+P | 抽水做功 | 把液体从容器中抽出，取深度为 $y$、厚度为 $dy$ 的薄层，其体积为 $dV=A(y)\,dy$，质量为 $\rho A(y)\,dy$，提升高度为 $h(y)$，则 $dW=\rho g A(y)h(y)\,dy$。
+P | 静水压力 | 闸门或平面薄板一侧受到的水压力，取深度为 $x$、宽度为 $L(x)$、厚度为 $dx$ 的窄条，压强为 $\rho gx$，压力微元 $dP=\rho g x L(x)\,dx$，积分即可。
+P | 引力 | 质量连续分布的细杆对质点的引力，取长度为 $dx$ 的质量微元 $dm=\rho(x)dx$，由万有引力定律写出 $dF=\frac{Gm_0\,dm}{(r-x)^2}$，再按方向分解后积分。
+F | 变力做功 | W=\int_a^b F(x)\,dx | 适用于力随位移变化的直线运动
+F | 抽水做功 | W=\int_c^d\rho g A(y)h(y)\,dy | $\rho$ 为液体密度，$A(y)$ 为水平薄层面积
+F | 静水压力 | P=\int_a^b\rho g x L(x)\,dx | 深度 $x$ 处压强为 $\rho gx$
+F | 细杆对质点的引力 | F=Gm_0\int_a^b\frac{\rho(x)}{(r-x)^2}\,dx | $r$ 为质点横坐标，需分解方向后积分
